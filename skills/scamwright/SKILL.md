@@ -48,7 +48,7 @@ Give only the steps that apply, in order, from [references/recovery.md](referenc
 
 ## 6. Reporting
 
-Point to the right place for the channel and country (US: forward texts to 7726, phishing email to reportphishing@apwg.org and the impersonated company, mail fraud to the USPIS, calls and robocalls to the FTC/FCC, everything to reportfraud.ftc.gov; UK: 7726, report@phishing.gov.uk, Action Fraud). Do not send anything to an outside service on the user's behalf without asking.
+Point to the right place for the channel and country (US: forward texts to 7726, phishing email to reportphishing@apwg.org and the impersonated company, mail fraud to the USPIS, calls and robocalls to the FTC/FCC, everything to reportfraud.ftc.gov; UK: 7726, report@phishing.gov.uk, Report Fraud at reportfraud.police.uk, which replaced Action Fraud in Dec 2025). Do not send anything to an outside service on the user's behalf without asking.
 
 ## Privacy
 

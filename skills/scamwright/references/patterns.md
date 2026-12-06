@@ -22,6 +22,7 @@ The playbook behind most scams is the same: **create emotion (fear, greed, love,
 | Rental and marketplace | Owner abroad or "can't show it", pay deposit before seeing, keys by mail; overpay and refund | Off-platform payment; sw.py flags owner-away + sight-unseen (rental-combo) |
 | Crypto giveaways and deepfake celebrities | Send 1 and get 2 back | Always a scam |
 | Home repair and storm chasers | Pay up front, never return | Unlicensed, cash only |
+| Veterans' benefits | "Help" filing or boosting VA claims for a fee, pension buyouts | Real VA claim help is free through accredited reps |
 | Sextortion | Claims to have video, demands crypto | Usually bluff with a leaked password; don't pay, report |
 
-Irreversible payment methods are the strongest single tell: gift cards, crypto, wire, Zelle/Venmo/Cash App to strangers, cash couriers, gold bars.
+Irreversible payment methods are the strongest single tell: gift cards, crypto, wire, Zelle/Venmo/Cash App to strangers, cash couriers, gold bars. By total loss, bank transfers lead, then crypto (FTC 2025 data).
