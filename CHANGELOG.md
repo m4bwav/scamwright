@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (2026-12-05)
+
+- sw.py: "/login" and other plain words no longer count as a per-person tracking ID (the code needs letters and digits); raw IP links report the IP as the domain; "pay now" counts as urgency; "wire the deposit/payment/rent" is a hard flag. Found while writing the wiki.
+
 ## 0.2.1 (2026-12-05)
 
 - First web-verified research refresh: UK Report Fraud replaces Action Fraud, IC3 recovery-scam warning, elder fraud hotline, VA benefits and search-ad scams.

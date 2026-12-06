@@ -22,6 +22,14 @@ REAL_RENTAL = ("The 1BR on Oak Ave is $1,450. Showings Saturday 10-2 with our le
 
 
 class T(unittest.TestCase):
+    def test_wiki_review_fixes(self):
+        codes = lambda u: {f["code"] for f in sw.check_url(u)["findings"]}
+        self.assertNotIn("tracking-id", codes("https://paypal-secure-login.com/login"))
+        self.assertIn("tracking-id", codes("https://bit.ly/mo0Hf"))
+        self.assertEqual(sw.check_url("http://192.168.4.20/x")["registrable"], "192.168.4.20")
+        self.assertIn("urgent", {h["code"] for h in sw.scan("Pay now: https://txtag-pay.top/pay")["flags"]})
+        self.assertIn("wire-safe", {h["code"] for h in sw.scan("Wire the deposit and I will mail the keys.")["flags"]})
+
     def test_rental_flags(self):
         codes = {h["code"] for h in sw.scan(RENTAL)["flags"]}
         self.assertTrue({"owner-away", "sight-unseen"} <= codes)
