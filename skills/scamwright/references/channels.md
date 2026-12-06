@@ -19,14 +19,14 @@ Each channel's strongest signs of a scam, and how to verify. A good sign never c
 
 ## Phone calls and voicemail
 - Scam: caller ID shows a bank, police or agency (spoofing is easy), a threat of arrest or account freeze, asks you to move money to a "safe account", read a code, buy gift cards, stay on the line, keep it secret, install an app. Tech support calls. Jury duty warrants. Grandchild or relative in jail. A voice that sounds exactly like a family member (AI clone).
-- Verify: hang up and call back on a number you look up. Families should agree a code word for emergencies.
+- Verify: hang up and call back on a number you look up. Police, the FBI and government agencies never call or text to demand payment or personal data (FBI PSA I-091726). Families should agree a code word for emergencies.
 
 ## In person / at the door
 - Scam: utility workers demanding entry or immediate payment, roofers and pavers after storms ("leftover asphalt"), fake charity collectors, distraction burglary (one talks, one enters), "your car is leaking" in parking lots, skimmers on card readers and ATMs.
 - Verify: ask for ID and call the company on its published number while they wait outside. Real utilities don't take cash at the door.
 
 ## Websites, pop-ups and search ads
-- Scam: pop-up saying the computer is infected with a number to call, store with prices far too low and only crypto/Zelle/wire, a search ad that copies a bank's login, a cloned brand site, fake tracking pages.
+- Scam: pop-up saying the computer is infected with a number to call, store with prices far too low and only crypto/Zelle/wire, a search ad that copies a bank's login, a cloned brand site, fake tracking pages. Sponsored search results copy stores, banks and government sites (FTC, Nov 2026): type the address yourself.
 - Check: domain age (search "whois <domain>"), reviews off the site itself, payment methods without buyer protection.
 
 ## Marketplaces, rentals, tickets

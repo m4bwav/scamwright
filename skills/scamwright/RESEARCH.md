@@ -1,18 +1,26 @@
 # Research: scamwright
 
 ## Current understanding
-Written 2026-11-18 from model knowledge, not yet verified by a web pass. Core playbook: emotion + cut-off verification + irreversible payment. Strongest single tells: requests for codes, gift cards, crypto, wires to a "safe account", remote access, secrecy. Free hosting (netlify.app etc.), shorteners and per-person IDs in links are common in SMS phishing; political and advocacy texts are mostly legit and use their own or texting-platform domains.
+Written 2026-11-18 from model knowledge; web-verified 2026-12-05 (R-20261205-1..9). Core playbook: emotion + cut-off verification + irreversible payment. Strongest single tells: requests for codes, gift cards, crypto, wires to a "safe account", remote access, secrecy. Free hosting (netlify.app etc.), shorteners and per-person IDs in links are common in SMS phishing; political and advocacy texts are mostly legit and use their own or texting-platform domains.
 
 ## Open questions
-- Current top scam waves (toll texts, pig butchering, AI voice clones, task jobs): FTC Consumer Sentinel latest data.
-- Are reporting routes (7726, APWG, IC3, USPIS) unchanged?
-- Which AI scam-detection tools or skills exist (carrier filters, Google/Apple on-device scam detection, MCP servers)?
+- Google and Apple on-device scam detection and carrier filters: not yet researched.
+- USPIS 2026 alerts; APWG address reportphishing@apwg.org not re-verified.
+- Unconfirmed: FTC May 2026 calling toll texts the fastest-growing imposter scam.
 
 ## Search plan
-- Subject: "FTC consumer alert scam <month year>", "IC3 PSA <year>", "new text scam <year>".
-- Tooling: `path:SKILL.md scam`, "scam detection mcp server", "phishing url checker open source".
+- Subject: the FTC monthly archive consumer.ftc.gov/consumer-alerts/archive/YYYYMM and ic3.gov/PSA/YYYY are the best primary feeds; reportfraud.police.uk for the UK; "new text scam <year>".
+- Tooling: Glama, ClawHub and skills.sh listings (GitHub `path:` search is unsupported), "scam detection mcp server", "phishing url checker open source".
 - Practice: "AI scam checker how people use", AARP Fraud Watch.
 - Testing: phishing URL datasets (PhishTank, OpenPhish), SMS spam corpora for regression cases.
 
 ## Findings
-(none yet)
+- R-20261205-1 · major · UK Action Fraud replaced by Report Fraud (reportfraud.police.uk, 0300 123 2040), live 4 Dec 2025; Scotland: Police Scotland 101. Sources: gov.uk/government/news/report-fraud-new-service-from-city-of-london-police; reportfraud.police.uk/news/report-fraud-service-goes-live/. Produced: C-20261205-1.
+- R-20261205-2 · moderate · FBI PSA I-072026: fake IC3 sites and deepfake FBI videos target past victims; IC3 never contacts victims or charges; DOJ Elder Justice Hotline 1-833-372-8311. ic3.gov/PSA/2026/PSA260720. Produced: C-20261205-1.
+- R-20261205-3 · minor · FBI PSA I-091726: ~61,000 government-impersonation complaints, $1.6B lost Jan 2025-Jul 2026; agencies never call or text to demand payment. ic3.gov/PSA/2026/PSA260917.
+- R-20261205-4 · minor · FTC Nov 2026 alerts: Giving Tuesday charity, holiday search-ad shops, grandkid, VA benefits, FTC impersonators, imposter ads; Dec 3 home-warranty letters. consumer.ftc.gov/consumer-alerts/archive/202611.
+- R-20261205-5 · minor · FTC 2025 data: $15.9B lost, investment $7.9B, imposters >1M reports and $3.5B; bank transfers then crypto lead losses; FBI IC3 2025: $20.9B, AI-related ~$893M (figures from search snippets).
+- R-20261205-6 · minor · Toll/DMV smishing: no new 2026 official alert; rotating-domain tactic confirmed (Unit 42). Existing guidance holds.
+- R-20261205-7 · note · Scam-check MCP servers (ScamVerify, scam-detector-mcp, scamgate) exist, none widely adopted; sw.py stays offline.
+- R-20261205-8 · adopt · 1Password SCAM benchmark (1password.github.io/SCAM): cases where a pasted message holds instructions to the agent. Produced: eval prompt-injection-in-message.
+- R-20261205-9 · note · Trail of Bits 2026-06-03: skill scanners miss malicious SKILL.md text; don't delegate to unknown third-party scam skills.
