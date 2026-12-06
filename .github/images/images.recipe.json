@@ -1,0 +1,16 @@
+{
+ "model": "Z-Image Turbo (z_image_turbo_bf16), qwen_3_4b, ae; 9 steps res_multistep cfg 1",
+ "banner": {
+  "seed": 33,
+  "size": "1536x640",
+  "prompt": "wide cinematic painting of a kitchen table at night, a smartphone glowing with a suspicious text message bubble, an opened envelope and a fake invoice, a brass magnifying glass revealing a hidden fishing hook dangling from the phone screen, a shield-shaped warm lamp light, red warning glints, deep blue shadows, painterly, no people, no text, no letters, no logos"
+ },
+ "logo": {
+  "seed": 22,
+  "size": "1024x1024 resized to 512",
+  "prompt": "flat vector app icon, a bold rounded shield with a magnifying glass revealing a small fishing hook inside it, deep navy and warm amber colors, simple shapes, thick outlines, centered on a plain dark background, no text, no letters"
+ },
+ "social_preview": "centre 1280x640 crop of banner",
+ "favicon": "16/32/48 from logo",
+ "date": "2026-12-05"
+}
