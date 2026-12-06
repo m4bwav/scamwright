@@ -63,12 +63,12 @@ FLAGS = [
     # (weight, code, label, regex)
     (3, "gift-card", "asks for gift cards", r"\bgift ?cards?\b|\b(itunes|google play|steam|apple) cards?\b"),
     (3, "crypto-pay", "asks for crypto payment or a crypto ATM", r"\b(bitcoin|btc|usdt|crypto(currency)? (atm|wallet|payment)|send (eth|btc|usdt))\b"),
-    (3, "wire-safe", "wire or 'safe account' transfer", r"\bsafe account\b|\bwire (the )?(money|funds|transfer)\b|\bmove your (money|funds)\b"),
+    (3, "wire-safe", "wire or 'safe account' transfer", r"\bsafe account\b|\bwire (the |a |your )?(money|funds|transfer|deposit|payment|rent)\b|\bmove your (money|funds)\b"),
     (3, "share-code", "asks for a one-time code or password", r"\b(send|tell|read|give|share)\b[^.\n]{0,30}\b(code|passcode|otp|verification code|password|pin)\b"),
     (3, "remote", "asks to install remote-access software", r"\b(anydesk|teamviewer|quick ?assist|ultraviewer|screenconnect|rustdesk|logmein)\b"),
     (3, "secrecy", "asks for secrecy", r"\b(don'?t|do not) tell (anyone|your (bank|family|kids|wife|husband))\b|\bkeep (this|it) (secret|between us|confidential)\b"),
     (2, "arrest", "threat of arrest, warrant or legal action", r"\b(arrest|warrant|lawsuit|legal action|suspended|deport|jail|police will)\b"),
-    (2, "urgent", "urgency or deadline", r"\b(urgent|immediately|right away|within \d+ ?(hours?|hrs?|minutes?)|final (notice|warning)|last chance|act now|expires? (today|soon)|today only)\b"),
+    (2, "urgent", "urgency or deadline", r"\b(urgent|immediately|right away|within \d+ ?(hours?|hrs?|minutes?)|final (notice|warning)|last chance|act now|pay now|pay (it )?today|respond now|expires? (today|soon)|today only)\b"),
     (2, "account-lock", "account locked, suspended or unusual activity", r"\b(account|card) (has been |is |was )?(locked|suspended|frozen|disabled|on hold|restricted)\b|\bunusual (sign-?in )?activity\b|\bverify your (account|identity)\b"),
     (2, "unpaid-fee", "small unpaid toll, fee or delivery charge", r"\b(unpaid|outstanding|overdue) (toll|balance|fee|invoice)\b|\b(package|parcel|shipment)\b[^.\n]{0,40}\b(held|on hold|undeliverable|redeliver|address)\b"),
     (2, "prize", "prize, lottery, grant or refund you didn't expect", r"\b(you('ve| have)? won|winner|lottery|sweepstakes|claim your (prize|reward|refund)|government grant|unclaimed (funds|money))\b"),
@@ -97,6 +97,8 @@ GOOD = [
 
 def registrable(host):
     host = host.lower().rstrip(".")
+    if re.fullmatch(r"[0-9.]+", host) or ":" in host:
+        return host  # raw IP: no registrable domain
     parts = host.split(".")
     if len(parts) >= 3 and ".".join(parts[-2:]) in MULTI_SUFFIX:
         return ".".join(parts[-3:])
@@ -150,7 +152,9 @@ def check_url(raw):
         add(1, "many-hyphens", "many hyphens in the host")
     q = parse_qs(sp.query)
     ids = [k for k in q if k.lower() in {"id", "uid", "u", "ref", "token", "t", "c", "r", "e", "email"}]
-    if ids or re.search(r"/[A-Za-z0-9]{5,8}$", sp.path or "") and (free or base in SHORTENERS or len(sp.path) <= 10):
+    tail = re.search(r"/([A-Za-z0-9]{5,8})$", sp.path or "")
+    coded = bool(tail) and bool(re.search(r"\d", tail.group(1))) and bool(re.search(r"[A-Za-z]", tail.group(1)))
+    if ids or (coded and (free or base in SHORTENERS or len(sp.path) <= 10)):
         add(1, "tracking-id", "per-person ID in the link: opening it confirms your number or address is live")
     if sp.scheme == "http" and raw.lower().startswith("http://"):
         add(1, "no-https", "plain http link")
