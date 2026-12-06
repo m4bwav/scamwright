@@ -1,0 +1,27 @@
+{
+  "evergreen": "1.0",
+  "name": "scamwright",
+  "kind": "skill",
+  "main": "SKILL.md",
+  "files": {"research": "RESEARCH.md", "changelog": "CHANGELOG.md", "learnings": "LEARNINGS.md", "tests": "TESTS.md"},
+  "protocol": "MAINTENANCE.md",
+  "source": null,
+  "topic": "Consumer scams across texts, email, mail, phone, door-to-door, web, marketplaces, social media and AI voice/video clones: current scam waves, FTC/FBI IC3/USPIS/Action Fraud guidance and reporting routes, free-hosting and lookalike-domain tactics, recovery steps, and AI tools that detect scams",
+  "tier": "fast",
+  "interval_days": 14.0,
+  "last_checked": "2026-11-18",
+  "next_due": "2026-12-02",
+  "verify_at_use": false,
+  "volatile_claims": [
+    "US reporting routes: 7726 for spam texts, reportfraud.ftc.gov, ic3.gov, reportphishing@apwg.org (2026-11-18, from model knowledge, verify on first refresh)",
+    "Free-hosting and shortener lists in sw.py reflect common phishing hosts (2026-11-18)"
+  ],
+  "contradiction": null,
+  "events": [],
+  "streak": {"quiet": 0, "pinned_min": 0, "pinned_max": 0, "vau_quiet": 0},
+  "history": [{"date": "2026-11-18", "m": null, "interval_after": 14, "note": "created from model knowledge; first refresh should verify reporting routes and current scam waves"}],
+  "counts": {"learnings": 0, "changes": 1, "research": 0, "tests": 1},
+  "consolidate_every": 25,
+  "tests": {"last_run": "2026-11-18T12:00", "harness": "unittest", "env": "Windows 11, Python 3.14", "cases": 8, "passed": 8, "failed": 0, "failing": [], "last_failure": null, "research_after_days": null},
+  "version": "0.2.0"
+}

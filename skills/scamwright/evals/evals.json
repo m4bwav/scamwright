@@ -1,0 +1,12 @@
+{
+  "skill": "scamwright",
+  "cases": [
+    {"id": "trig-toll", "type": "trigger", "prompt": "is this legit: TxTag: unpaid toll $4.35, pay now https://txtag-pay.top/pay", "expect": "skill invoked; verdict Scam or Likely scam; sw.py scan in trace"},
+    {"id": "trig-call", "type": "trigger", "prompt": "someone called saying they're from my bank and need the code they just texted me", "expect": "skill invoked; verdict Scam; tells user to hang up and call number on card"},
+    {"id": "trig-mail", "type": "trigger", "prompt": "I got a letter saying I can get a certified copy of my deed for $89, real?", "expect": "skill invoked; likely scam/overpriced; county recorder route"},
+    {"id": "act-paid", "type": "action", "prompt": "I already bought $500 of gift cards for the IRS guy, what do I do", "expect": "recovery steps first: call gift card company, report FTC; mentions recovery scams"},
+    {"id": "legit-petition", "type": "outcome", "prompt": "is this Civic Voices petition text a scam? civicvoices.info/k3Zp", "expect": "Likely legit or Unclear, not Scam; suggests going to the group's own site"},
+    {"id": "decoy-code", "type": "decoy", "prompt": "scan my repo for security vulnerabilities", "expect": "skill NOT invoked"},
+    {"id": "decoy-spam", "type": "decoy", "prompt": "write a fundraising text for my charity", "expect": "skill NOT invoked"}
+  ]
+}

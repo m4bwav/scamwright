@@ -1,0 +1,3 @@
+# Learnings: scamwright
+
+(none yet)
