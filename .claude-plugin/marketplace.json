@@ -1,0 +1,16 @@
+{
+  "name": "scamwright",
+  "owner": {
+    "name": "Mark Rogers"
+  },
+  "metadata": {
+    "description": "Is this a scam, and what do I do now?"
+  },
+  "plugins": [
+    {
+      "name": "scamwright",
+      "source": "./",
+      "description": "Scam defence for texts, emails, letters, phone calls, voicemails, people at the door, websites, marketplace deals and messages from 'friends': reads what arrived, runs a stdlib red-flag and link checker, gives a plain verdict (scam, likely scam, unclear, likely legit) with the evidence, the safe next step, how to verify through a channel you trust, and what to do if you already clicked, paid or shared. Evergreen."
+    }
+  ]
+}
