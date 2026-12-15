@@ -89,6 +89,34 @@ FLAGS = [
     (1, "personal-data", "asks for SSN, date of birth or bank details", r"\b(ssn|social security( number)?|date of birth|routing number|account number|mother'?s maiden)\b"),
     (1, "qr", "QR code to scan", r"\bqr ?code\b"),
     (1, "emotion", "emergency involving a relative", r"\b(accident|hospital|in jail|bail|kidnapp?ed)\b"),
+    # fake software downloads (fake GitHub repositories serving malware archives; Trend Micro 2025, Island 2026).
+# harvestwright: ishandutta2007-awesome-ai-hr https://github.com/ishandutta2007/Awesome-AI-HR tier - 2026-12-15
+    (3, "av-off", "tells you to turn off antivirus or add an exclusion",
+     r"\b(disable|turn off|deactivate|pause|switch off)\b[^.\n]{0,30}\b(anti-?virus|defender|real-time protection|security software)\b"
+     r"|\badd (it |this |the (file|folder|program) )?(to |as )?(an? |the )?(exclusions?|exceptions?)\b|\bwhitelist (it|the (file|folder|program))\b"),
+    (2, "warning-bypass", "tells you to click past a security warning",
+     r"\bmore info\b[^\n]{0,60}\brun anyway\b"
+     r"|\b(security|smartscreen|windows protected)\b[^.\n]{0,80}\b(more info|run anyway|ignore (it|the warning)|false positive)\b"),
+    (3, "archive-password", "archive with a password to open it (hides the contents from virus scanners)",
+     r"\b(zip|rar|7z|archive|extract|unzip|unpack)\b[^.\n]{0,40}\bpass(word)?\b\s*(is|:|=)"
+     r"|\bpass(word)?\s*[:=]\s*\S+[^.\n]{0,40}\b(zip|rar|7z|archive|extract)\b"),
+    (2, "generic-archive", "download with a generic name such as Release.zip or Software.zip",
+     r"(?<![\w.-])(release|software|setup|installer|launcher|loader|download|program)\.(zip|rar|7z)\b"),
+    (2, "crack", "paid software free, cracked or pre-activated (the usual bait for malware)",
+     r"\b(cracked|crack|keygen|activator|pre-?activated|lifetime activation)\b(?!-)"
+     r"|\bno (product |license |licence |activation )?key (required|needed)\b|\bfree (full|premium|pro) version\b"
+     r"|\bfull version\b[^.\n]{0,20}\bfree\b|\bfree\b[^.\n]{0,20}\bfull version\b"),
+    (1, "cheat", "free game cheats (bait for malware; emulators list cheat codes too)",
+     r"\b(cheats?|aimbot|wallhack)\b(?! ?sheets?)"),
+    # ClickFix: a page or post that has you paste a command (Microsoft and Proofpoint reports, 2024-2026).
+    (2, "paste-command", "tells you to paste a command into Run, PowerShell or Terminal (real sites never need this)",
+     r"\b(win(dows)?( key)? ?\+ ?[rx])\b[^\n]{0,120}\b(paste|ctrl ?\+ ?v)\b"
+     r"|\b(paste|ctrl ?\+ ?v)\b[^.\n]{0,80}\b(powershell|terminal|run (box|dialog|window)|command prompt)\b"
+     r"|\b(powershell|terminal|run (box|dialog|window)|command prompt)\b[^.\n]{0,80}\b(paste|ctrl ?\+ ?v)\b"),
+    (3, "obfuscated-command", "hidden or scrambled command that downloads and runs code",
+     r"\b(iex|invoke-expression)\b[^\n]{0,80}(-join\b|\[char\]|frombase64string|\[-1\.\.)"
+     r"|(-join\b|\[char\]|frombase64string|\[-1\.\.)[^\n]{0,80}\b(iex|invoke-expression)\b"
+     r"|\bpowershell(\.exe)?\b[^\n]{0,60}\s-e(nc|ncodedcommand)?\s+[a-z0-9+/=]{20,}|\bmshta(\.exe)?\s+\S*https?:"),
 ]
 GOOD = [
     ("opt-out", r"\breply stop\b|\btext stop\b|\bstop=end\b|\bstop to (end|unsubscribe|opt out)\b"),
@@ -156,8 +184,12 @@ def hidden_text(text):
     return seen, hits
 
 
+RUNNABLE = re.compile(r"(?i)\.(zip|rar|7z|exe|msi|msix|appx|scr|bat|cmd|ps1|vbs|jar|lnk|iso|img|dmg|pkg|apk)$")
+PACKED = re.compile(r"(?i)\.(zip|rar|7z|exe|msi|msix|appx|scr|jar|iso|img|dmg|pkg|apk)$")  # not scripts: install.ps1 is normal
+
+
 def check_url(raw):
-    u = raw.strip().rstrip(".,;:!?)")
+    u = raw.strip().rstrip(".,;:!?)]*`'\"")
     if not re.match(r"(?i)^[a-z][a-z0-9+.-]*://", u):
         u = "http://" + u
     sp = urlsplit(u)
@@ -204,8 +236,21 @@ def check_url(raw):
         add(1, "tracking-id", "per-person ID in the link: opening it confirms your number or address is live")
     if sp.scheme == "http" and raw.lower().startswith("http://"):
         add(1, "no-https", "plain http link")
-    if sp.port and sp.port not in (80, 443):
-        add(1, "odd-port", f"unusual port {sp.port}")
+    try:
+        port = sp.port
+    except ValueError:  # 'localhost:3100`' in a pasted README: unreadable, not a crash
+        port = None
+    if port and port not in (80, 443):
+        add(1, "odd-port", f"unusual port {port}")
+    path = sp.path or ""
+    if RUNNABLE.search(path):
+        add(0, "file-download", "link downloads a program or an archive that unpacks one (a note; many are fine)")
+        parts = path.split("/")
+        in_repo = (base == "github.com" and len(parts) > 4 and parts[3] in ("raw", "blob")) or host in (
+            "raw.githubusercontent.com", "media.githubusercontent.com")
+        if PACKED.search(path) and in_repo:
+            add(2, "repo-archive", "program archive kept in a repository's files instead of its releases "
+                                   "(fake-repository malware does this)")
     return {"url": raw, "host": host, "registrable": base,
             "score": sum(f["weight"] for f in findings), "findings": findings}
 
@@ -227,13 +272,26 @@ def scan(text):
         seen.add(u.lower())
         urls.append(check_url(u))
     codes = {h["code"] for h in hits}
+    url_codes = {f["code"] for u in urls for f in u["findings"]}
+    lure = {"warning-bypass", "av-off", "archive-password", "crack", "cheat", "paste-command", "obfuscated-command"} & codes
+    odd_delivery = "repo-archive" in url_codes or {"generic-archive", "archive-password", "paste-command",
+                                                   "obfuscated-command"} & codes
+    any_link = bool(urls)
+    if lure and (odd_delivery or ("av-off" in codes and "file-download" in url_codes)
+                 or ("crack" in codes and any_link)):
+        # an oddly delivered program (archive in the repo's files, Release.zip, a password, a pasted command) plus a
+        # push past the computer's protection or a bait (paid software free, cheats), or paid software free behind
+        # any link; an ordinary release download with a SmartScreen note is not one
+        hits.append({"weight": 3, "code": "download-lure",
+                     "flag": "program download plus " + ", ".join(sorted(lure)) + ": treat it as malware",
+                     "match": ""})
     if {"owner-away", "sight-unseen"} <= codes:
         # the classic rental scam: owner can't show it, pay first, keys by mail
         hits.append({"weight": 3, "code": "rental-combo", "flag": "absent owner plus pay before viewing",
                      "match": ""})
     score = sum(h["weight"] for h in hits) + sum(min(u["score"], 6) for u in urls)
     hard = {"gift-card", "crypto-pay", "wire-safe", "share-code", "remote", "brand-mismatch", "at-trick", "punycode", "unicode-host",
-            "hidden-tags"}
+            "hidden-tags", "obfuscated-command"}
     hard_hit = any(h["code"] in hard for h in hits) or any(f["code"] in hard for u in urls for f in u["findings"])
     if hard_hit or score >= 9:
         level = "high"

@@ -29,6 +29,12 @@ Each channel's strongest signs of a scam, and how to verify. A good sign never c
 - Scam: pop-up saying the computer is infected with a number to call, store with prices far too low and only crypto/Zelle/wire, a search ad that copies a bank's login, a cloned brand site, fake tracking pages. Sponsored search results copy stores, banks and government sites (FTC, Nov 2026): type the address yourself.
 - Check: domain age (search "whois <domain>"), reviews off the site itself, payment methods without buyer protection.
 
+## Software downloads, GitHub repositories, cheats and cracks
+<!-- harvestwright: ishandutta2007-awesome-ai-hr https://github.com/ishandutta2007/Awesome-AI-HR tier - 2026-12-15 -->
+- Scam: a code repository that is only a README with a big Download button, pointing at a zip kept in an odd folder of the repository (not on its Releases page) or at a generic `Release.zip`/`Software.zip`; paid software "free", cracked or pre-activated; game cheats; an archive with a password; instructions to click "More info" then "Run anyway", turn off the antivirus or add an exclusion; a page that has you press Win+R or Win+X and paste a command (ClickFix, often behind a fake CAPTCHA). Fake-repository campaigns copy or rewrite thousands of repositories at once (Trend Micro, 2025; Island and Apiiro, 2026), and curated "awesome" lists have carried them.
+- Check: the project's own site links to the repository; the account and repository have a history of real code, not only "Update README.md" commits; downloads come from the Releases page, signed where the vendor signs. Unsigned hobby apps also ask you to click past SmartScreen, so that alone is not a verdict; together with any item above it is.
+- Already ran it: treat it as an infostealer. From a clean device change passwords, starting with email and banking, sign out of all sessions, and follow recovery step 4.
+
 ## Marketplaces, rentals, tickets
 - Scam: seller wants payment off-platform, overpayment then refund, shipping-only for local items, rental landlords who can't show it, verification codes ("send me the code to prove you're real" = Google Voice takeover).
 
