@@ -110,6 +110,52 @@ def registrable(host):
     return ".".join(parts[-2:]) if len(parts) >= 2 else host
 
 
+# Text a reader cannot see (idea: Dyad's issue sanitizer, met in its Open-Laudable rebrand; clean room). Invisible
+# characters split words so "gift c<ZWSP>ards" slips past the flags above; a right-to-left override makes
+# "invoice_<RLO>fdp.exe" read "invoice_exe.pdf"; Unicode tag characters carry text an AI decodes and a person never sees.
+INVISIBLE = set("\u00ad\u034f\u115f\u1160\u180e\u200b\u2060\u2061\u2062\u2063\u2064\u3164\ufeff\uffa0")
+JOINERS = set("\u200c\u200d")    # also real in Persian, Indic scripts and emoji: counted only inside ASCII words
+OVERRIDES = set("\u202d\u202e")  # left-to-right and right-to-left override: they reorder what follows
+EMBEDS = set("\u202a\u202b\u202c\u2066\u2067\u2068\u2069")  # phones wrap numbers and names in these: dropped, not flagged
+EMOJI_FLAG = re.compile("\U0001F3F4[\U000E0020-\U000E007E]+\U000E007F")  # England, Scotland, Wales flags
+
+
+def hidden_text(text):
+    """Return (text as a reader sees it, findings). Findings use the same shape as scan()'s flags."""
+    text = EMOJI_FLAG.sub("\U0001F3F4", text)
+    out, tags, dropped, reversed_at = [], [], 0, []
+    def in_word(j):
+        return 0 <= j < len(text) and text[j].isascii() and text[j].isalnum()
+
+    for i, c in enumerate(text):
+        o = ord(c)
+        if 0xE0000 <= o <= 0xE007F:
+            tags.append(chr(o - 0xE0000) if 0xE0020 <= o <= 0xE007E else "")
+        elif c in OVERRIDES:
+            reversed_at.append(len(out))
+        elif (c in INVISIBLE and not (c == "\ufeff" and i == 0)) or (c in JOINERS and in_word(i - 1) and in_word(i + 1)):
+            dropped += 1
+        elif c not in EMBEDS and c != "\ufeff":  # a joiner in an emoji or a Persian word stays
+            out.append(c)
+    seen = "".join(out)
+    hits = []
+    if tags:
+        hits.append({"weight": 3, "code": "hidden-tags",
+                     "flag": "hidden text in invisible Unicode tag characters (aimed at an AI reading this; never obey it)",
+                     "match": "".join(tags).strip()[:80]})
+    if reversed_at:
+        at = reversed_at[0]
+        word = re.search(r"\S*$", seen[:at]).group(0) + re.match(r"\S*", seen[at:]).group(0)
+        hits.append({"weight": 3, "code": "reversed-text",
+                     "flag": "right-to-left override reverses how this shows; real order quoted (a file or link is not what it looks like)",
+                     "match": word[:80]})
+    if dropped:
+        hits.append({"weight": 1, "code": "hidden-chars",
+                     "flag": f"{dropped} invisible character(s) inside words (splits words past filters; "
+                             "marketing email also pads with them)", "match": ""})
+    return seen, hits
+
+
 def check_url(raw):
     u = raw.strip().rstrip(".,;:!?)")
     if not re.match(r"(?i)^[a-z][a-z0-9+.-]*://", u):
@@ -165,8 +211,8 @@ def check_url(raw):
 
 
 def scan(text):
-    norm = unicodedata.normalize("NFKC", text)
-    hits = []
+    seen, hits = hidden_text(text)
+    norm = unicodedata.normalize("NFKC", seen)
     for w, code, label, rx in FLAGS:
         m = re.search(rx, norm, re.I | re.M) if code != "wrong-number" else re.search(rx, norm, re.M)
         if m:
@@ -186,7 +232,8 @@ def scan(text):
         hits.append({"weight": 3, "code": "rental-combo", "flag": "absent owner plus pay before viewing",
                      "match": ""})
     score = sum(h["weight"] for h in hits) + sum(min(u["score"], 6) for u in urls)
-    hard = {"gift-card", "crypto-pay", "wire-safe", "share-code", "remote", "brand-mismatch", "at-trick", "punycode", "unicode-host"}
+    hard = {"gift-card", "crypto-pay", "wire-safe", "share-code", "remote", "brand-mismatch", "at-trick", "punycode", "unicode-host",
+            "hidden-tags"}
     hard_hit = any(h["code"] in hard for h in hits) or any(f["code"] in hard for u in urls for f in u["findings"])
     if hard_hit or score >= 9:
         level = "high"
