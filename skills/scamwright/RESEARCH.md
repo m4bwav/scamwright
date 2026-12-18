@@ -25,3 +25,10 @@ Written 2026-11-18 from model knowledge; web-verified 2026-12-05 (R-20261205-1..
 - R-20261205-8 · adopt · 1Password SCAM benchmark (1password.github.io/SCAM): cases where a pasted message holds instructions to the agent. Produced: eval prompt-injection-in-message.
 - R-20261205-9 · note · Trail of Bits 2026-06-03: skill scanners miss malicious SKILL.md text; don't delegate to unknown third-party scam skills.
 - R-20261215-1 · adopt-partly · Fake software downloads: fake GitHub repositories serving malware archives (Trend Micro 2025-03, SmartLoader in Release.zip; Island 2026-07 "AgentBaiting" and Apiiro 2026-10 "FakeGit", thousands of README-only repositories re-aimed at a ZIP, some aimed at AI agents), found through an awesome list of HR agents that carried one; crack and cheat repositories; ClickFix paste-a-command pages. Produced: C-20261215-1 (sw.py download-lure, crack, cheat, paste-command, obfuscated-command, repo-archive; channels.md section).
+
+### R-20261218-1 · 2026-12-18 · Evaluating AI models' capability to automate voice phishing attacks
+- Summary: In a survey experiment (N=4100) with scam calls voiced by current AI voice models, overall compliance was 16.5% and up to 36% would or might comply in the relative-in-distress scenario; persuasiveness drove compliance and some synthetic voices rated as convincing as humans. For scamwright: rank relative-in-distress calls as the top voice threat and push a family code word or call-back rule rather than relying on spotting a fake voice.
+- Track: subject
+- Sources: https://doi.org/10.1016/j.eswa.2026.133620
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
