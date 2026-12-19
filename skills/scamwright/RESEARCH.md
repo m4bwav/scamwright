@@ -32,3 +32,17 @@ Written 2026-11-18 from model knowledge; web-verified 2026-12-05 (R-20261205-1..
 - Sources: https://doi.org/10.1016/j.eswa.2026.133620
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
+
+### R-20261219-1 · 2026-12-19 · Real-time Chatbot Romance Scam Detection in Stage Classification
+- Summary: LLM classifies a chat into the seven stages of a romance scam and explains the stage with advice. For scamwright: use the stage model when assessing romance-scam conversations.
+- Track: subject
+- Sources: https://arxiv.org/abs/2610.20631
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
+
+### R-20261219-2 · 2026-12-19 · Loneliness, scam risk, and the formation of weak ties among older adults in Taiwan
+- Summary: Interviews: older adults avoid talking to strangers because of pervasive fraud, so anti-loneliness schemes clash with scam fear. Watch item for scamwright advice to older users.
+- Track: subject
+- Sources: https://doi.org/10.1016/j.socscimed.2026.120139
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
