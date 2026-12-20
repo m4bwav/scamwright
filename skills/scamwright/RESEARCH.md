@@ -46,3 +46,10 @@ Written 2026-11-18 from model knowledge; web-verified 2026-12-05 (R-20261205-1..
 - Sources: https://doi.org/10.1016/j.socscimed.2026.120139
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
+
+### R-20261220-1 · 2026-12-20 · A Large-Scale Empirical Study of Modern Phishing Email Content
+- Summary: Measures theme, call to action and impersonation in modern phishing at scale, with their associations and drift over time. For scamwright: current base rates for which lures and CTAs to flag.
+- Track: subject
+- Sources: https://arxiv.org/abs/2609.30683
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b3-keepers.json)
