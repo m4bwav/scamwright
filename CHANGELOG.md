@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-12-20)
+
+- patterns.md: an influence levers table (reciprocity, concession, scarcity, authority, commitment, liking, social proof, fear) with one tell and one question each, and an elicitation row (profile building, no money asked). sw.py: weight-1 flags `scarcity`, `reciprocity`, `social-proof`; three together score 3 ("some"), so they never decide a verdict alone. Book harvest: Hadnagy, *Social Engineering* (2011), ch. 3 and 6.
+
 ## 0.2.2 (2026-12-05)
 
 - sw.py: "/login" and other plain words no longer count as a per-person tracking ID (the code needs letters and digits); raw IP links report the IP as the domain; "pay now" counts as urgency; "wire the deposit/payment/rent" is a hard flag. Found while writing the wiki.

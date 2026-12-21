@@ -121,6 +121,20 @@ class T(unittest.TestCase):
         # a pasted README with a backtick after a port used to crash
         self.assertEqual(sw.scan("Open `http://localhost:3100` in a browser")["urls"][0]["registrable"], "localhost")
 
+    def test_influence_levers(self):
+        # Hadnagy, Social Engineering, ch. 6: scarcity, reciprocity and social proof are weak flags that add up
+        codes = lambda t: {h["code"] for h in sw.scan(t)["flags"]}
+        self.assertIn("scarcity", codes("You have been selected. Only 3 spots left in the program."))
+        self.assertIn("reciprocity", codes("We have already refunded $50 to your card, so please confirm."))
+        self.assertIn("social-proof", codes("Your neighbours have already switched to the new meter plan."))
+        for t in ("Only 3 of us can make it to dinner on Friday.", "Thanks for the refund, it arrived.",
+                  "My friends are coming over at six."):
+            self.assertFalse({"scarcity", "reciprocity", "social-proof"} & codes(t), t)
+        # weight 1 each: three levers alone stay below 'elevated'
+        r = sw.scan("You have been selected. We have already credited your account. "
+                    "Thousands of customers have already joined.")
+        self.assertEqual((r["score"], r["risk"]), (3, "some"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -89,6 +89,13 @@ FLAGS = [
     (1, "personal-data", "asks for SSN, date of birth or bank details", r"\b(ssn|social security( number)?|date of birth|routing number|account number|mother'?s maiden)\b"),
     (1, "qr", "QR code to scan", r"\bqr ?code\b"),
     (1, "emotion", "emergency involving a relative", r"\b(accident|hospital|in jail|bail|kidnapp?ed)\b"),
+    # influence levers beyond fear and urgency (Hadnagy, Social Engineering, ch. 6): weak alone, they add up
+    (1, "scarcity", "scarcity: only a few left, you were specially chosen",
+     r"\bonly \d+ (spots?|places?|seats?|units?|left|remaining)\b|\b(hand-?picked|specially selected|limited (spots|places|seats|slots))\b|\byou('ve| have) been (selected|chosen)\b"),
+    (1, "reciprocity", "reciprocity: they say they already gave you something",
+     r"\bwe('ve| have)? already (refunded|credited|sent|deposited|paid)\b|\bas a (thank[- ]you|courtesy|goodwill gesture)\b[^.\n]{0,40}\b(we|i)\b"),
+    (1, "social-proof", "social proof: everyone else already did it",
+     r"\byour (neighbo(u)?rs|friends|coworkers|colleagues) (have|are|already)\b|\b(thousands|hundreds|millions) of (people|customers|members|investors) (have|are|already)\b"),
     # fake software downloads (fake GitHub repositories serving malware archives; Trend Micro 2025, Island 2026).
 # harvestwright: ishandutta2007-awesome-ai-hr https://github.com/ishandutta2007/Awesome-AI-HR tier - 2026-12-15
     (3, "av-off", "tells you to turn off antivirus or add an exclusion",
