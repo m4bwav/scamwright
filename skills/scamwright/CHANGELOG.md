@@ -2,6 +2,11 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with its reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`) and lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`); test runs are in [TESTS.md](TESTS.md) (`T-`). Released versions: `CHANGELOG.md` in the repository root.
 
+### C-20261222-4 · 2026-12-22 · 0.4.1: the help explains every command
+- because: an agent that starts with `sw.py --help` saw how to call two commands, not what they are for.
+- files: skills/scamwright/scripts/sw.py, tests/test_help.py (new), version fields
+- `sw.py --help` says what each of its 2 commands does. Before, it showed only how to call them.
+
 ### C-20261222-1 · 2026-12-22 · 0.4.0: the checker knows whose address it is, reads the sender, and tells a warning from a request
 because: R-20261222-1, R-20261222-2, R-20261222-3; a hard "wrong brand" flag stood on one in twenty of the most visited sites, classic copies passed, and real one-time-code texts were called scams.
 files: scripts/sw.py, tests/test_known_answers.py, tests/test_sw.py.

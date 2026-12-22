@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 (2026-12-22)
+
+- `sw.py --help` says what each of its 2 commands does. Before, it showed only how to call them.
+
 ## 0.4.0 (2026-12-22)
 
 The checker was wrong about real companies. Its hard "wrong brand" flag stood on 52 of the 1,000 most visited sites, and on addresses such as citizensbank.com, groups.google.com and amazon.de. It missed plain copies such as `paypa1.com`, and it called genuine one-time-code texts a request for the code. All three are fixed and tested.
