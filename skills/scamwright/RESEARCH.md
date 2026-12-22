@@ -93,9 +93,9 @@ Newest first.
 - Applied: C-20261222-2
 
 ### R-20261222-7 · 2026-12-22 · Phones warn on their own, agents have little to add
-- Summary: Google's Scam Detection for Messages works in 20-odd countries; the one for calls is off by default and limited to some Pixel phones and, in the US, the Galaxy S26. iOS 26 can ask unknown callers for their reason; iOS 27 adds Impersonation Risk Detection for apps that support it. The MCP registry lists 23 servers for "scam", 6 for "phishing" and 20 for "fraud", none in wide use, and most send the message to a third party. Two comparable skills on GitHub are prompts without a checker. scamdb (contacts for 76 countries, data CC BY 4.0) is worth pointing to.
+- Summary: Google's Scam Detection for Messages works in 20-odd countries; the one for calls is off by default and limited to some Pixel phones and, in the US, the Galaxy S26. iOS 26 can ask unknown callers for their reason; iOS 27 adds Impersonation Risk Detection for apps that support it. The MCP registry lists 23 servers for "scam", 6 for "phishing" and 20 for "fraud", none in wide use, and most send the message to a third party. Two comparable skills on GitHub are prompts without a checker. scamdb lists contacts for 76 countries, but it is one person's project from November 2026 and anybody it accepts can change a number, so the pages name econsumer.gov instead (consumer agencies of many countries, led by the FTC).
 - Track: tooling
-- Sources: https://blog.google/security/strengthening-android-lead-in-scam-protection/; https://support.apple.com/guide/iphone/screen-and-block-calls-iphe4b3f7823/ios; https://support.apple.com/127906; https://registry.modelcontextprotocol.io/v0/servers?search=scam; https://github.com/nahuelsantos/scamdb
+- Sources: https://blog.google/security/strengthening-android-lead-in-scam-protection/; https://support.apple.com/guide/iphone/screen-and-block-calls-iphe4b3f7823/ios; https://support.apple.com/127906; https://registry.modelcontextprotocol.io/v0/servers?search=scam; https://github.com/nahuelsantos/scamdb; https://econsumer.gov/; https://consumer.ftc.gov/econsumergov-international-scam-fighter
 - Magnitude: 0.2
 - Applied: C-20261222-2
 
