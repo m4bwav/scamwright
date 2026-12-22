@@ -57,15 +57,16 @@ CLOSED = re.compile(r"\.(?:gov|mil|edu|int)$|\.(?:gov|gob|gouv|govt|go|mil|edu|a
 # Brands and agencies: key | names in a message | addresses that are really theirs ("x.*" adds x.com and country sites,
 # "x.**" every two-letter ending).
 # "~" marks a short or everyday word: in an address it counts only when joined to a lure word (secure-chase, irs-refund).
-# "=" marks a name that needs its capital in a message (Chase, not chase). Addresses checked 2026-12-22.
+# "=" marks a name that needs its capital in a message (Chase, not chase). Every address was opened on 2026-12-22 and kept
+# only when its page, its certificate, its registrant or an official page that links to it names the brand.
 BRANDS = r"""
-paypal | pay ?pal | paypal.com paypal.me paypalobjects.com paypal-community.com
+paypal | pay ?pal | paypal.com paypal.me paypalobjects.com
 ~amazon | amazon | amazon.* amzn.to amzn.eu amzn.asia a.co amazonaws.com amazonses.com amazonpay.com aboutamazon.com media-amazon.com ssl-images-amazon.com primevideo.com amazon.jobs
 ~apple | =Apple | apple.com icloud.com apple.co apple.news cdn-apple.com me.com mzstatic.com
 icloud | i-?cloud | icloud.com apple.com icloud-content.com
 microsoft | microsoft|office ?365 | microsoft.com live.com office.com office365.com microsoftonline.com outlook.com hotmail.com msn.com sharepoint.com windows.net azure.com aka.ms microsoft365.com bing.com
-netflix | netflix | netflix.com netflix.net nflxext.com nflximg.net nflxso.net
-google | google|gmail | google.** gmail.com googlemail.com g.co goo.gl youtube.com googleapis.com googleusercontent.com withgoogle.com google.org gstatic.com googleblog.com googlegroups.com forms.gle googletagmanager.com google-analytics.com
+netflix | netflix | netflix.com netflix.net
+google | google|gmail | google.** gmail.com googlemail.com g.co goo.gl youtube.com googleapis.com googleusercontent.com withgoogle.com google.org googleblog.com googlegroups.com forms.gle googletagmanager.com google-analytics.com
 facebook | facebook | facebook.com fb.com fb.me fbcdn.net facebookmail.com meta.com messenger.com m.me facebook.net
 instagram | instagram | instagram.com cdninstagram.com ig.me
 whatsapp | whats ?app | whatsapp.com whatsapp.net wa.me
@@ -109,8 +110,8 @@ tx-?tag | tx ?tag | txtag.org txdot.gov
 peach-?pass | peach ?pass | peachpass.com
 ~i-?pass | i-?pass | getipass.com illinoistollway.com
 pike-?pass | pike ?pass | pikepass.com
-ebay | ebay | ebay.* ebay.to ebayimg.com ebaystatic.com
-walmart | walmart | walmart.com walmart.ca walmart.com.mx walmartimages.com
+ebay | ebay | ebay.* ebay.to
+walmart | walmart | walmart.com walmart.ca walmart.com.mx
 costco | costco | costco.*
 best-?buy | best ?buy | bestbuy.com bestbuy.ca
 geek-?squad | geek ?squad | geeksquad.com bestbuy.com
@@ -121,9 +122,9 @@ docusign | docu-?sign | docusign.com docusign.net
 dropbox | dropbox | dropbox.com getdropbox.com
 quickbooks | quickbooks|intuit | intuit.com quickbooks.com
 turbotax | turbotax | intuit.com turbotax.com
-spotify | spotify | spotify.com scdn.co spoti.fi
+spotify | spotify | spotify.com spoti.fi
 disney-?plus | disney ?(?:plus|\+) | disneyplus.com
-roblox | roblox | roblox.com rbxcdn.com
+roblox | roblox | roblox.com
 steam-?community | =Steam | steamcommunity.com steampowered.com
 ~discord | =Discord | discord.com discord.gg discordapp.com
 ticketmaster | ticketmaster | ticketmaster.*
@@ -187,7 +188,7 @@ BRAND_TABLE = load_brands()
 
 
 def url_pattern():
-    plain = "com|net|org|info|biz|gov|edu|co|io|us|uk|ca|au|de|eu|nz|cc|tk|ml|ga|cf|gq|xyz|icu|cfd|sbs|cyou|xin|qpon"
+    plain = "com|net|org|info|biz|gov|edu|co|io|us|uk|ca|au|de|eu|nz|cc|tk|ml|ga|cf|gq|xyz|icu|cfd|sbs|cyou|xin|qpon|top|shop|store|online|site|website|app|link|click"
     wordy = "|".join(sorted(RISKY_TLDS - set(plain.split("|")) - {"zip", "mov"}))
     return re.compile(
         r"(?i)(?<![\w@.-])("
@@ -235,7 +236,12 @@ FLAGS = [
     (3, "blackmail", "threatens to publish pictures or recordings",
      r"\b(?:recorded|filmed|hacked)\b[^.\n]{0,40}\b(?:you|your)\b[^\n]{0,80}\b(?:webcam|camera|video|screen)\b|\b(?:send|share|post|leak|publish|release)\b[^.\n]{0,50}\b(?:video|photos?|pictures|recording|footage)\b[^.\n]{0,50}\b(?:contacts|friends|family|everyone|internet)\b"),
     (2, "arrest", "threat of arrest, warrant or legal action",
-     r"\b(?:arrest(?:ed)?|warrants?|lawsuit|legal (?:action|proceedings)|prosecut\w+|deport(?:ed|ation)?|jail|police will|court (?:action|order)|subpoena)\b"),
+     r"\b(?:arrest(?:ed)?|warrants?|lawsuit|legal (?:action|proceedings)|prosecut\w+|deport(?:ed|ation)?|jail|police will|court (?:action|order)|subpoena)\b"
+     r"|\b(?:summons|court (?:notice|case|record|filing|summons|date|enforcement)|notice of default|under investigation|money laundering|criminal (?:case|investigation|charges?)"
+     r"|(?:illegal|undeclared|prohibited|contraband) (?:items?|goods|packages?|parcels?|contents|substances?)|(?:case|investigat\w+|arrest|enforcement|customs) officer)\b"),
+    (2, "infected", "says your phone or computer is infected or hacked",
+     r"\b(?:your|the|ur) (?:phone|computer|pc|laptop|device|mac|iphone|ipad|android|windows|system|browser|website|site)\b[^.\n]{0,50}\b(?:virus(?:es)?|malware|trojan|spyware|infected|hacked|breached)\b"
+     r"|\b(?:virus(?:es)?|malware|trojan|spyware|hackers?|dangerous files)\b[^.\n]{0,50}\b(?:your|ur) (?:phone|computer|pc|laptop|device|mac|iphone|ipad|android|windows|system|browser|website|site)\b"),
     (2, "urgent", "a deadline to act on",
      r"\b(?:within (?:the next )?\d+ ?(?:hours?|hrs?|minutes?|mins?)|(?:final|last) (?:notice|warning|reminder|chance)|(?:act|pay|respond|reply|call|claim|apply|register|verify|update|download|join|confirm) (?:it )?now|act fast|pay (?:it )?today|expires? (?:today|soon)|today only)\b"),
     (1, "urgent", "urgency", r"\b(?:urgent(?:ly)?|immediately|right away|straight away|asap|as soon as possible)\b"),
@@ -248,6 +254,7 @@ FLAGS = [
     (2, "unpaid-fee", "small unpaid toll, fee or delivery charge",
      r"\b(?:unpaid|outstanding|overdue|past[- ]due|unsettled|owed|pending)\b[^.\n]{0,25}\b" + FEE + r"\b|\b" + FEE + r"\b[^.\n]{0,40}\b(?:unpaid|outstanding|overdue|past due|not (?:been )?paid|unsettled|declined|failed)\b"
      r"|\b(?:shipping|customs|(?:re)?delivery|handling|clearance|processing|release|import) (?:fees?|charges?|dut(?:y|ies)|costs?|tax)\b"
+     r"|\bdebt (?:case|collect\w*|settle\w*|recovery|relief)\b|\b(?:your|outstanding|overdue|unpaid) debts?\b"
      r"|\b(?:settle|complete|clear|pay)\b[^.\n]{0,20}\b(?:tolls?|fines?|customs|challan|citation|postage)\b"
      r"|\b(?:failed|unable|declined|could(?: not|n'?t)|not able)\b[^.\n]{0,20}\b(?:take|process|collect|authori[sz]e)?\b[^.\n]{0,12}\bpayment\b"),
     (2, "delivery", "parcel held, missed or needing your address",
@@ -283,6 +290,11 @@ FLAGS = [
     # rental and marketplace (idea: fredy rental-scam signals, clean room; FTC rental-listing advice)
     (2, "owner-away", "owner abroad or can't show the place", r"\b(out of (the )?(country|town|state)|overseas|abroad|mission(ary)? trip|deployed|relocated)\b[^.\n]{0,80}\b(show|view|see|tour|meet)\b|\b(can(no|')?t|unable to|not able to) (show|meet)\b"),
     (2, "sight-unseen", "pay before viewing, keys by mail", r"\b(mail|ship|post|send) (you )?the keys\b|\bsight unseen\b|\bbefore (you )?(see|view|tour)(ing)?\b|\b(deposit|first month)\b[^.\n]{0,60}\b(hold|reserve|secure) (it|the (unit|house|apartment|place))\b"),
+    (2, "pay-first", "money before you see or get anything",
+     r"\b(?:pay|payment|deposit|fee|transfer(?: me)?|paid)\b[^.\n]{0,25}\b(?:first|before (?:i|we|dispatch|delivery|departure|collection|shipping|the)|up ?front|in advance)\b"),
+    (1, "pay-first", "a payment to reserve or hold something",
+     r"\b(?:reserve|hold|secure) (?:it|the|your|this)\b[^.\n]{0,40}\b(?:deposit|payment|pay|transfer|fee)\b"
+     r"|\b(?:deposit|payment|pay|transfer|fee)\b[^.\n]{0,40}\b(?:reserve|hold|secure) (?:it|the|your|this)\b"),
     (1, "verify-details", "asks you to update, confirm or restore something",
      r"\b(?:up-?date|verify|confirm|validate|renew|re-?activate|activate|restore|unlock|re-?enable|secure|complete|review|re-?confirm|re-?validate|provide|regain|submit)\b[^.\n]{0,12}\b(?:your|ur|the|their|full|personal)\b [^.\n]{0,30}\b(?:accounts?|details?|informations?|info|identity|address|payment|cards?|billing|profile|number|pan|kyc|app|access|registration|records?|wallet|device|password|credentials|data|e-?mail)\b"
      r"|\bplease (?:kindly )?(?:verify|validate|re-?activate|update)\b|\b(?:e?-?kyc|aadhaa?r|pan (?:card|number|no))\b"),
@@ -294,7 +306,7 @@ FLAGS = [
      r"\b(?:iphone|ipad|macbook|galaxy|device|phone)\b[^.\n]{0,60}\b(?:has been|was|is|been)? ?(?:found|located|spotted)\b[^\n]{0,60}\b(?:location|view|see|check|map|https?)"),
     (2, "odd-letters", "letters swapped to slip past filters (capital I for l)", r"(?-i:\b[a-z]{2,}I+[a-z]*\b)"),
     (1, "login-alert", "a sign-in, payee or payment you are asked to deny",
-     r"\b(?:if|was) (?:this|it|that)? ?(?:was|is)?(?:n'?t| not) (?:you|done by you|authori[sz]ed|recogni[sz]ed)\b|\bnot you\?|\bdid(?:n'?t| not) (?:make|request|authori[sz]e|recogni[sz]e|attempt|initiate|place|approve|set up|do) (?:this|it|the|these)?\b|\bdo(?:n'?t| not) recogni[sz]e\b"
+     r"\b(?:if|was) (?:this|it|that)? ?(?:was|is)?(?:n'?t| not) (?:you|done by you|authori[sz]ed|recogni[sz]ed)\b|\bnot you\?|\bdid(?:n'?t| not) (?:make|request|authori[sz]e|authenticate|recogni[sz]e|attempt|initiate|place|approve|set up|do) (?:this|it|the|these)?\b|\bdo(?:n'?t| not) recogni[sz]e\b"
      r"|\bnew (?:device|payee|recipient|sign[- ]?in|log[- ]?in|beneficiary)\b|\b(?:to|please|or|can) (?:cancel|stop|decline|dispute|reverse) (?:this|it|the|here|payment|transaction|request)\b|\bcancel (?:here|via|at|now)\b"),
     (1, "avoid-threat", "says what you lose if you do nothing",
      r"\b(?:to (?:avoid|prevent)|in order (?:not )?to (?:not|avoid|keep|continue|incur)|failure to|will result in|or (?:else |it |your |you |we |the )[^.\n]{0,40}\bwill\b|otherwise (?:your|you|we|it|the))\b"),
@@ -309,7 +321,9 @@ FLAGS = [
     (1, "reply-y", "asks you to reply Y or a keyword", r"\breply (?:with )?['\"]?(?:y|yes|1)\b"),
     (1, "personal-data", "asks for SSN, date of birth or bank details",
      r"\b(?:ssn|social security(?: number)?|date of birth|dob|bvn|nin|routing number|account number|sort code|cvv|card (?:number|details)|bank details|mother'?s maiden)\b"),
-    (1, "qr", "QR code to scan", r"\bqr ?code\b"),
+    (2, "qr", "QR code to pay or sign in with: a link you cannot read",
+     r"\b(?:scan|use)\b[^.\n]{0,30}\bqr ?code\b[^.\n]{0,40}\b(?:pay|payment|verify|sign in|log ?in|confirm|account|settle|avoid)\b"),
+    (1, "qr", "QR code to scan: a link you cannot read", r"\bqr ?code\b"),
     (1, "emotion", "emergency involving a relative", r"\b(?:accident|hospital|in jail|bail|kidnapp?ed)\b"),
     # influence levers beyond fear and urgency (Hadnagy, Social Engineering, ch. 6): weak alone, they add up
     (1, "scarcity", "scarcity: only a few left, you were specially chosen",
@@ -357,10 +371,11 @@ GOOD = [
 # A real warning uses the same words as the scam it warns of ("we will never ask for your code"), so these flags are
 # dropped where the words before them turn the request into its opposite.
 ASKS = {"gift-card", "crypto-pay", "wire-safe", "cash-courier", "device-code", "remote", "click",
-        "personal-data", "money-ask", "verify-details", "p2p-pay"}
+        "personal-data", "money-ask", "verify-details", "p2p-pay", "pay-first", "infected", "qr", "call-number"}
 WARNS = re.compile(
     r"(?i)(?:\b(?:never|not|don'?t|won'?t|cannot|can'?t|no need to|no ?one|nobody|without|avoid|instead of|rather than)(?:[^\S\n]+[\w']+){0,3}[^\S\n]*"
-    r"|\bno\b.{0,8}"
+    r"|\bno\b[^.!?\n]{0,8}"
+    r"|\b(?:do not|don'?t|never|no need to|cannot|can'?t|will not|won'?t)\b[^.!?\n]{0,80}\b(?:or|nor)[^\S\n]+"
     r"|\b(?:never|will not|won'?t|would not|wouldn'?t|no ?one|nobody)\b[^.!?\n]{0,40}\b(?:ask|request|call|text|contact|require|demand)\w*\b[^.!?\n]{0,120}"
     r"|\b(?:do not|don'?t|does not|doesn'?t) (?:ever )?(?:ask|request|require)\b[^.!?\n]{0,120}"
     r"|\b(?:if|when) (?:anyone|someone|anybody|somebody|a caller|you (?:get|receive))\b[^.!?\n]{0,120}|\banyone (?:who |that )?(?:ask|claim)\w*\b[^.!?\n]{0,120}|\b(?:scammers?|fraudsters?|beware)\b[^.!?\n]{0,120})$")
@@ -370,7 +385,7 @@ SAME = r"(?:[^.;:!?\n\u2013\u2014]|\.(?=\d))"
 HAND_OVER = re.compile(
     r"(?i)(?<!we )(?<!we'll )(?<!we will )(?<!they'll )\b(?:send|forward|share|read|give|tell|provide|return|repeat|quote|pop|te?xt (?=(?:me|us|back|over|it|the|that|ur|your)\b)"
     r"|(?:i|we) (?:just |only |still |really )?need (?!to\b)|confirm (?=the (?:code|otp|digits|passcode)\b)|(?:reply|respond|answer|message) (?:here |back |me |us )?with)\b"
-    + SAME + r"{0,50}?\b(?:codes?|otp|digits|passcodes?|passwords?|pins?|(?:it|them)(?= (?:to (?:me|us)|back|over|through|out|here|now|in (?:this|the) chat|so (?:i|we))\b))\b"
+    + SAME + r"{0,50}?\b(?:codes?|otp|digits|passcodes?|passwords?|pins?|(?:it|them)(?= (?:to (?:me|us)|back|over|in (?:this|the) chat|so (?:i|we))\b))\b"
     r"|\b(?:agent|representative|officer|specialist|adviser|advisor|colleague|he|she|they)\b" + SAME + r"{0,60}\bask (?:you )?for\b" + SAME + r"{0,20}\b(?:codes?|otp|passcode|pin)\b")
 SIGN_IN_CODE = re.compile(
     r"(?i)\b(?:verif\w+|security|log-?in|sign-?in|activation|confirm\w*|authenticat\w+|authori[sz]ation|reset|recovery|retention|whats ?app|sms|bank(?:ing)?|one[- ]?time|temporary|(?:\d|four|five|six)[- ]?digit) (?:pass)?(?:codes?|pins?|words?|numbers?)\b"
@@ -394,7 +409,7 @@ def asks_for_code(text):
 
 
 PROBLEM = {"account-lock", "unpaid-fee", "delivery", "prize", "verify-details", "login-alert", "avoid-threat", "arrest", "invoice",
-           "pretext", "message-bait", "found-device", "click"}
+           "pretext", "message-bait", "found-device", "infected", "pay-first", "click"}
 # Hard flags: no honest sender does this. Brand and lookalike findings carry their own "hard" mark.
 HARD = {"gift-card", "crypto-pay", "wire-safe", "cash-courier", "share-code", "remote", "fake-suffix", "at-trick",
         "sender-mismatch", "hidden-tags", "obfuscated-command"}
@@ -599,6 +614,8 @@ RUNNABLE = re.compile(r"(?i)\.(zip|rar|7z|exe|msi|msix|appx|scr|bat|cmd|ps1|vbs|
 PACKED = re.compile(r"(?i)\.(zip|rar|7z|exe|msi|msix|appx|scr|jar|iso|img|dmg|pkg|apk)$")  # not scripts: install.ps1 is normal
 MAIL_FILTERS = ("safelinks.protection.outlook.com", "urldefense.proofpoint.com", "urldefense.com", "urldefense.us",
                 "linkprotect.cudasvc.com", "secure-web.cisco.com")
+AT_HOME = [ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "169.254.0.0/16",
+                                             "::1/128", "fc00::/7", "fe80::/10")]
 GOES_ON = {"url", "u", "q", "a", "l", "link", "target", "dest", "destination", "goto", "to", "redir", "redirect", "href", "out", "adurl"}
 
 
@@ -643,9 +660,8 @@ def carried_link(sp, host, base):
     if m:
         return "https://" + m.group(1), False
     for k, v in parse_qsl(sp.query):
-        if k.lower() in GOES_ON and re.match(r"(?i)https?://[^/]+\.", v):
-            if registrable(urlsplit(v).hostname or "") != base:
-                return v, False
+        if k.lower() in GOES_ON and re.match(r"(?i)https?://[^/]+\.", v) and check_url(v, 3)["registrable"] != base:
+            return v, False
     return None, False
 
 
@@ -670,7 +686,7 @@ def check_url(raw, depth=0):
     if web and "@" in sp.netloc:
         add(3, "at-trick", f"'@' in the address: the real host is {host}, not '{sp.netloc.rsplit('@', 1)[0]}'")
     ip = as_ip(host)
-    local = host == "localhost" or host.endswith(".local") or bool(ip and (ip.is_private or ip.is_loopback or ip.is_link_local))
+    local = host == "localhost" or host.endswith(".local") or bool(ip and any(ip in net for net in AT_HOME))
     owner = free = None
     if ip:
         base = host
@@ -752,7 +768,7 @@ def read_mail(text):
         plain = "\n".join([str(msg.get("subject", ""))] + parts)
     elif re.search(r"(?i)</?(?:a|div|p|table|body|html)\b[^>]*>", text):
         plain, pages = "", [text]
-    links = re.findall(r"\[([^\]\n]{1,200})\]\((\S+?)\)", plain)
+    links = re.findall(r"\[([^\]\n]{1,200})\]\((\S{1,2000}?)\)", plain)
     for page in pages:
         page = re.sub(r"(?is)<(style|script|head)\b.*?</\1>", " ", page)
         for href, shown in re.findall(r"(?is)<a\b[^>]*?href\s*=\s*[\"']?([^\"'\s>]+)[^>]*>(.*?)</a>", page):
@@ -859,9 +875,9 @@ def scan(text):
                 hits.append({"weight": 3, "code": "sender-link",
                              "flag": f"speaks for {m.group(1)} but the link goes to {foreign[0]['registrable']}", "match": m.group(0).strip()[:80]})
                 break
-        if codes & PROBLEM:
-            hits.append({"weight": 2, "code": "link-lure", "flag": "a problem or a reward plus a link that is no known official address",
-                         "match": foreign[0]["registrable"]})
+    if codes & PROBLEM and (foreign or "qr" in codes):
+        hits.append({"weight": 2, "code": "link-lure", "flag": "a problem or a reward plus a link that is no known official address",
+                     "match": foreign[0]["registrable"] if foreign else "QR code"})
     lure = {"warning-bypass", "av-off", "archive-password", "crack", "cheat", "paste-command", "obfuscated-command"} & codes
     odd_delivery = "repo-archive" in url_codes or {"generic-archive", "archive-password", "paste-command",
                                                    "obfuscated-command"} & codes
