@@ -88,9 +88,11 @@ class T(unittest.TestCase):
         # ordinary text that carries the same code points is left alone
         scot = "\U0001F3F4" + "".join(chr(0xE0000 + ord(c)) for c in "gbsct") + "\U000E007F"
         for t in ("Go " + scot + "!", "Family \U0001F468\u200d\U0001F469\u200d\U0001F467", "\ufeffSee you at 6.",
-                  "Call \u202a+1 512 555 0142\u202c later", "From \u2068Ana\u2069: late",
+                  "Mum is on \u202a+1 512 555 0142\u202c now", "From \u2068Ana\u2069: late",
                   "\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0645 at the market"):
             self.assertEqual(sw.scan(t)["flags"], [], t)
+        # the wrapping is dropped, so a number behind "call" is still read as one
+        self.assertEqual(codes("Call \u202a+1 512 555 0142\u202c later"), {"call-number"})
 
     def test_download_lures(self):
         # harvestwright: ishandutta2007-awesome-ai-hr https://github.com/ishandutta2007/Awesome-AI-HR tier - 2026-12-15

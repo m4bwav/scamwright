@@ -11,6 +11,7 @@ authentication results and decodes the body. The word flags know English only: t
 """
 import argparse
 import email
+import email.message
 import email.policy
 import html
 import ipaddress
@@ -390,11 +391,12 @@ HAND_OVER = re.compile(
 SIGN_IN_CODE = re.compile(
     r"(?i)\b(?:verif\w+|security|log-?in|sign-?in|activation|confirm\w*|authenticat\w+|authori[sz]ation|reset|recovery|retention|whats ?app|sms|bank(?:ing)?|one[- ]?time|temporary|(?:\d|four|five|six)[- ]?digit) (?:pass)?(?:codes?|pins?|words?|numbers?)\b"
     r"|\botp\b|\byour (?:[a-z]+ ){0,3}(?:pass(?:code|word)|pin)\b|\bid and password\b"
-    r"|\b(?:codes?|digits|passcode|pin)\b" + SAME + r"{0,60}\b(?:sent|send|went|gone|came|come|coming|arriv(?:e|es|ed|ing)|receive[ds]?|landed|delivered|get|got|from your phone|by (?:mistake|accident))\b"
+    r"|\b(?:codes?|digits|passcode|pin)\b" + SAME + r"{0,60}\b(?:sent|send|(?:we|i|they) text(?:ed)?|went|gone|came|come|coming|arriv(?:e|es|ed|ing)|receive[ds]?|landed|delivered|get|got|from your phone|by (?:mistake|accident))\b"
     r"|\b(?:sent|texted|delivered|received|get|got)\b" + SAME + r"{0,40}\b(?:codes?|digits|passcode)\b")
 AT_THE_DOOR = re.compile(r"(?i)^" + SAME + r"{0,40}\b(?:(?:to|with) (?:the|your|our|him|her)\b" + SAME + r"{0,20}\b(?:driver|courier|rider|agent|staff|cashier|counter|clerk|captain|technician|partner)"
                          r"|only (?:once|when|after|at)|(?:at|on) (?:the )?(?:door|arrival|pick-?up|delivery|counter|time of)|when you (?:sign|log) in)")
-DENIED = re.compile(r"(?i)\b(?:no|not|never|nor|without|instead of|rather than|\w+n't)\b")
+DENIED = re.compile(r"(?i)\b(?:no|not|never|nor|without|instead of|rather than|\w+n't)\b"
+                    r"|\b(?:give|tell|show|read) (?:it to )?(?:the|your|our) (?:delivery (?:agent|person|man|partner)|driver|courier|rider|cashier|clerk|technician)\b")
 
 
 def asks_for_code(text):
@@ -408,6 +410,14 @@ def asks_for_code(text):
     return None
 
 
+# Two flags that together are a known script. In 18,343 safe messages each pair stood together 0 to 6 times.
+SCRIPTS = [
+    ({"job-easy", "chat-move"}, "well-paid easy job that moves to a private chat: how task scams start"),
+    ({"new-number", "money-ask"}, "new number plus a request for money: the fake relative"),
+    ({"infected", "call-number"}, "virus warning with a number to call: fake tech support"),
+    ({"arrest", "call-number"}, "legal threat with a number to call: fake police or court"),
+    ({"prize", "call-number"}, "prize with a number to call: the fake lottery"),
+]
 PROBLEM = {"account-lock", "unpaid-fee", "delivery", "prize", "verify-details", "login-alert", "avoid-threat", "arrest", "invoice",
            "pretext", "message-bait", "found-device", "infected", "pay-first", "click"}
 # Hard flags: no honest sender does this. Brand and lookalike findings carry their own "hard" mark.
@@ -688,12 +698,12 @@ def check_url(raw, depth=0):
     ip = as_ip(host)
     local = host == "localhost" or host.endswith(".local") or bool(ip and any(ip in net for net in AT_HOME))
     owner = free = None
-    if ip:
+    if local:
         base = host
-        if local:
-            add(0, "local-address", "an address on your own network or computer")
-        else:
-            add(3, "raw-ip", "link goes to a raw IP address" + ("" if str(ip) == host else f" written to hide it ({ip})"))
+        add(0, "local-address", "an address on your own network or computer")
+    elif ip:
+        base = host
+        add(3, "raw-ip", "link goes to a raw IP address" + ("" if str(ip) == host else f" written to hide it ({ip})"))
     else:
         base, owner, free = check_host(host, add)
     inner, wrapped = carried_link(sp, host, base) if depth < 3 else (None, False)
@@ -768,6 +778,10 @@ def read_mail(text):
         plain = "\n".join([str(msg.get("subject", ""))] + parts)
     elif re.search(r"(?i)</?(?:a|div|p|table|body|html)\b[^>]*>", text):
         plain, pages = "", [text]
+    sender = None if msg else re.search(r"(?im)^[>* \t]*from:[* \t]*(\S.*@.*)$", plain)
+    if sender:  # a forwarded or pasted mail: the header lines stand inside the text
+        msg = email.message.Message()
+        msg["From"] = sender.group(1).strip(" *\r")
     links = re.findall(r"\[([^\]\n]{1,200})\]\((\S{1,2000}?)\)", plain)
     for page in pages:
         page = re.sub(r"(?is)<(style|script|head)\b.*?</\1>", " ", page)
@@ -783,14 +797,14 @@ OFFICE = r"(?:support|services?|security|team|alerts?|billing|customer|care|acco
 
 
 def check_sender(msg):
-    """Who the headers say wrote this, and whether the mail servers believed it."""
+    """Who the headers say wrote this, whether the mail servers believed it, and what hangs on it."""
     hits = []
 
     def add(w, code, flag, match="", hard=False):
         hits.append({"weight": w, "code": code, "flag": flag, "match": match[:80], **({"hard": True} if hard else {})})
 
     def parts(name):
-        m = re.search(r"(?s)^\s*\"?(.*?)\"?\s*<?([\w.+%=-]+@([\w.-]+))>?\s*$", str(msg.get(name) or ""))
+        m = re.search(r"(?s)^\s*\"?(.*?)\"?\s*[<\[]?(?:mailto:)?([\w.+%=-]+@([\w.-]+))[>\]]?\s*$", str(msg.get(name) or ""))
         return (m.group(1).strip(), m.group(2), m.group(3).lower().rstrip(".")) if m else ("", "", "")
 
     name, address, domain = parts("from")
@@ -818,6 +832,11 @@ def check_sender(msg):
     if failed:
         add(3 if "dmarc" in failed else 2 if "spf" in failed else 1, "auth-fail",
             "the receiving server could not confirm the sender (" + ", ".join(failed) + " failed; forwarded mail can fail too)")
+    for part in msg.walk():
+        attached = part.get_filename() or ""
+        if RUNNABLE.search(attached) or re.search(r"(?i)\.(?:s?html?|svg)$", attached):
+            add(2, "attachment", "a program, an archive or a web page is attached (a web page as attachment is usually a fake sign-in)", attached)
+            break
     return hits
 
 
@@ -894,6 +913,7 @@ def scan(text):
         # the classic rental scam: owner can't show it, pay first, keys by mail
         hits.append({"weight": 3, "code": "rental-combo", "flag": "absent owner plus pay before viewing",
                      "match": ""})
+    hits += [{"weight": 3, "code": "script", "flag": story, "match": ""} for pair, story in SCRIPTS if pair <= codes]
     score = sum(h["weight"] for h in hits) + sum(min(u["score"], 6) for u in urls)
     hard_hit = any(is_hard(h) for h in hits) or any(is_hard(f) for u in urls for f in u["findings"])
     if hard_hit or score >= 9:
