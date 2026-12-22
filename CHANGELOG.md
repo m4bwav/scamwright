@@ -1,8 +1,19 @@
 # Changelog
 
+## 0.4.0 (2026-12-22)
+
+The checker was wrong about real companies. Its hard "wrong brand" flag stood on 52 of the 1,000 most visited sites, and on addresses such as citizensbank.com, groups.google.com and amazon.de. It missed plain copies such as `paypa1.com`, and it called genuine one-time-code texts a request for the code. All three are fixed and tested.
+
+- sw.py, addresses: 86 brands and agencies with the addresses that are theirs, each opened on 2026-12-22. Short names count only next to a word like "refund" or "delivery". Copies are found by look, by foreign letters and by one changed letter. New: addresses that only start right (`irs.gov-refund.example`), links inside mail filters and redirects, IP addresses in any spelling, defanged and bare addresses, owners under country endings. Broken addresses no longer crash it.
+- sw.py, words: a warning ("we never ask for your code") is not a request, and a gift card advert is not a demand. New flags for cash couriers, device codes, blackmail, virus warnings, money before delivery, moves to a private chat and QR codes to pay with. Two flags that make a known script count extra.
+- sw.py, mail: give it a saved email. It compares the sender with the domain, looks at Reply-To and at SPF, DKIM and DMARC results, at link texts that name another site, and at attached pages and programs.
+- Measured on labelled messages kept apart from tuning: scam texts rated "low" fell from 77% to 38%, scam emails from 60% to 23%. Hard flags on 19,683 harmless messages (these include the ones used for tuning) fell from 541 to 16. "Low" is no sign of safety, and the output now says so.
+- New on the pages: app permissions and device codes on real sign-in pages, couriers for cash and gold, court notices with a QR code, city permit fees, sellers of vacant land, seasonal job ads, election and investor schemes; what US law gives back when somebody else moved the money; the right name and hours of the National Elder Fraud Hotline; report lines for Canada and Singapore.
+- Scores moved: `call-number`, `invoice` and `p2p-pay` weigh 1 instead of 2, "urgent" as a bare word 1 instead of 2. JSON output has new keys: `official` and `goes_to` on a link, `hard` on a finding.
+
 ## 0.3.0 (2026-12-20)
 
-- patterns.md: an influence levers table (reciprocity, concession, scarcity, authority, commitment, liking, social proof, fear) with one tell and one question each, and an elicitation row (profile building, no money asked). sw.py: weight-1 flags `scarcity`, `reciprocity`, `social-proof`; three together score 3 ("some"), so they never decide a verdict alone. Book harvest: Hadnagy, *Social Engineering* (2011), ch. 3 and 6.
+- patterns.md: an influence levers table (reciprocity, concession, scarcity, authority, commitment, liking, social proof, fear) with one tell and one question each, and an elicitation row (profile building, no money asked). sw.py: weight-1 flags `scarcity`, `reciprocity`, `social-proof`; three together score 3 ("some"), so they never decide a verdict alone. Source: Hadnagy, *Social Engineering* (2011), ch. 3 and 6.
 
 ## 0.2.2 (2026-12-05)
 

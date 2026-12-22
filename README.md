@@ -8,12 +8,12 @@ Scams work by rushing you: a toll you owe, a package on hold, a grandchild in ja
 
 ## What you get
 
-Paste the message, forward the email text, or describe the call. You get:
+Paste the message, save the email as a file, or describe the call. You get:
 
-- **A verdict:** Scam, Likely scam, Unclear (verify first), Likely legit or Legit.
-- **The evidence** that decided it, and what could not be checked.
-- **The safe next step**, and how to check with the sender through a channel you trust (their app, a number you look up yourself, never the one in the message).
-- **Recovery steps** if you already clicked, paid or shared something: who to call first, which card or account to lock, where to report it.
+- A verdict: Scam, Likely scam, Unclear (verify first), Likely legit or Legit.
+- The evidence that decided it, and what could not be checked.
+- The safe next step, and how to check with the sender through a channel you trust (their app, a number you look up yourself, never the one in the message).
+- Recovery steps if you already clicked, paid or shared something: who to call first, which card or account to lock, where to report it.
 
 It covers texts, email, letters, phone calls and voicemails, people at the door, websites and pop-ups, marketplace and rental deals, job offers, romance and "family emergency" messages, crypto and investment pitches, fake invoices, QR codes, and AI voice or video clones.
 
@@ -29,11 +29,14 @@ The checker needs Python 3.10 or later and nothing else. Other agents (Copilot, 
 ## Try it
 
 ```
-python skills/scamwright/scripts/sw.py scan --text "TxTag: You have an unpaid toll balance of $4.35. Pay now: https://txtag-pay.top/pay"
+python skills/scamwright/scripts/sw.py scan --text "TxTag: You have an unpaid toll balance. Pay now: https://txtag-pay.top/pay"
+python skills/scamwright/scripts/sw.py scan --file message.eml
 python skills/scamwright/scripts/sw.py url "https://paypal-secure-login.com/x"
 ```
 
-`scan` looks for urgency, payment by gift card, crypto or wire, requests for codes, threats, impersonated brands, "new number" family messages and rental scams (owner abroad, pay before you see it). `url` looks for free hosting, link shorteners, lookalike and punycode domains, raw IP addresses, `@` tricks and per-person tracking IDs. It never opens a link. The scores are hints; the verdict comes from checking the sender.
+`scan` looks for payment by gift card, crypto, wire or courier, requests for codes, threats, deadlines, fees, parcels, "new number" family messages, easy jobs and rental scams. In a saved email it also reads the sender, the Reply-To, the authentication results and where the links really go. `url` looks at whose address it is: about 85 brands and agencies used by somebody else (`paypa1.com`, `irs.gov-refund.example`), free hosting, link shorteners, raw IP addresses, `@` tricks, redirects and per-person tracking IDs. It never opens a link.
+
+The scores are hints; the verdict comes from checking the sender. On real messages kept apart from tuning, the checker rated 38% of scam texts and 23% of scam emails "low" (December 2026), so "low" is no sign of safety. Of 19,683 harmless messages, tuning ones included, 16 got a hard red flag. The word flags know English only.
 
 The agent never puts your name, number or account details in a web search. It searches for the sender, the domain or a distinctive phrase instead.
 
