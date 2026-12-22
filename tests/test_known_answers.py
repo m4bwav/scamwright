@@ -217,7 +217,7 @@ class Mail(unittest.TestCase):
         return sw.scan(MAIL % (sender, reply or sender, subject, *auth, kind, body))
 
     def test_sender(self):
-        r = self.scan("Amazon Support <orders.help22@gmail.com>", "Your order has a problem. Reply with your phone number.")
+        r = self.scan("Amazon Support <desk@gmail.com>", "Your order has a problem. Reply with your phone number.")
         self.assertIn("sender-mismatch", {h["code"] for h in r["flags"]})
         self.assertEqual(r["risk"], "high")
         r = self.scan("PayPal Service <service@paypal-billing-help.example>", "You sent a payment of $699.99. If this was not you call +1 808 555 0142.")
@@ -225,7 +225,7 @@ class Mail(unittest.TestCase):
         self.assertIn("sender-domain", {h["code"] for h in self.scan("Netflix Billing <info@brightfield.example>", "Update your card.")["flags"]})
 
     def test_reply_to_and_authentication(self):
-        found = {h["code"] for h in self.scan("Dana Ruiz <dana@brightfield.example>", "Can you pay this invoice today?", "dana.ruiz@gmail.com",
+        found = {h["code"] for h in self.scan("Dana Ruiz <dana@brightfield.example>", "Can you pay this invoice today?", "dana@gmail.com",
                                               auth=("fail", "fail", "fail"))["flags"]}
         self.assertTrue({"reply-to", "auth-fail"} <= found, found)
 

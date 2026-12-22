@@ -13,13 +13,47 @@
   "source": null,
   "topic": "Consumer scams across texts, email, mail, phone, door-to-door, web, marketplaces, social media and AI voice/video clones: current scam waves, FTC/FBI IC3/USPIS/Report Fraud (UK) guidance and reporting routes, free-hosting and lookalike-domain tactics, recovery steps, and AI tools that detect scams",
   "tier": "fast",
-  "interval_days": 7.0,
-  "last_checked": "2026-12-05",
-  "next_due": "2026-12-12",
+  "interval_days": 4.67,
+  "last_checked": "2026-12-22",
+  "next_due": "2026-12-26",
   "verify_at_use": false,
   "volatile_claims": [
-    "US reporting routes: 7726 for spam texts, reportfraud.ftc.gov, ic3.gov, reportphishing@apwg.org (2026-11-18, from model knowledge, verify on first refresh)",
-    "Free-hosting and shortener lists in sw.py reflect common phishing hosts (2026-11-18)"
+    {
+      "claim": "US reporting routes: 7726 for texts, ReportFraud.ftc.gov, ic3.gov, reportphishing@apwg.org, spam@uspis.gov for USPS texts, National Elder Fraud Hotline 1-833-372-8311 (weekdays 10:00 to 18:00 Eastern)",
+      "file": "references/recovery.md",
+      "checked": "2026-12-22",
+      "recheck_days": 60
+    },
+    {
+      "claim": "UK: Report Fraud, reportfraud.police.uk, 0300 123 2040, Scotland 101 (sites refused reading on 2026-12-22; last confirmed 2026-12-05); 159 reaches your bank",
+      "file": "references/recovery.md",
+      "checked": "2026-12-05",
+      "recheck_days": 60
+    },
+    {
+      "claim": "Canada: reportcyberandfraud.canada.ca, toll-free line down; Singapore: ScamShield 1799",
+      "file": "references/recovery.md",
+      "checked": "2026-12-22",
+      "recheck_days": 60
+    },
+    {
+      "claim": "The address tables in sw.py (86 brands with their own addresses, 96 free hosts, 46 shorteners, 39 cheap endings) match what is in use",
+      "file": "scripts/sw.py",
+      "checked": "2026-12-22",
+      "recheck_days": 30
+    },
+    {
+      "claim": "Android Scam Detection for calls is off by default and only on some Pixel and Galaxy phones; iPhone Call Screening needs iOS 26",
+      "file": "references/channels.md",
+      "checked": "2026-12-22",
+      "recheck_days": 60
+    },
+    {
+      "claim": "Regulation E: $50 within two business days, up to $500 later, 60 days from the statement, ten business days for the bank",
+      "file": "references/recovery.md",
+      "checked": "2026-12-22",
+      "recheck_days": 180
+    }
   ],
   "contradiction": null,
   "events": [],
@@ -40,25 +74,30 @@
       "date": "2026-12-05",
       "m": 0.6,
       "interval_after": 7.0
+    },
+    {
+      "date": "2026-12-22",
+      "m": 0.5,
+      "interval_after": 4.67,
+      "note": "0.4.0: checker rewritten against labelled messages and popular domains, pages refreshed. cost: searches 10 · fetches 140 · tool calls 150"
     }
   ],
   "counts": {
-    "learnings": 0,
-    "changes": 1,
-    "research": 1,
-    "tests": 1
+    "learnings": 3,
+    "changes": 8,
+    "research": 22,
+    "tests": 3
   },
   "consolidate_every": 25,
   "tests": {
-    "last_run": "2026-11-18T12:00",
+    "last_run": "2026-12-22",
     "harness": "unittest",
     "env": "Windows 11, Python 3.14",
-    "cases": 8,
-    "passed": 8,
+    "cases": 42,
+    "passed": 42,
     "failed": 0,
     "failing": [],
     "last_failure": null,
     "research_after_days": null
-  },
-  "version": "0.2.0"
+  }
 }

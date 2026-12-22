@@ -5,7 +5,7 @@ The playbook behind most scams is the same: **create emotion (fear, greed, love,
 | Family | Script | Tell |
 |---|---|---|
 | Impersonation (bank, IRS, SSA, police, Amazon, Microsoft) | Your account is compromised or you owe money | Asks you to move money, read a code or pay in gift cards or crypto |
-| Toll, delivery, DMV fines | Small unpaid fee, link to pay | Free-hosting or odd-TLD link; carriers and toll agencies don't text payment links like that |
+| Toll, delivery, DMV and court fines | Small unpaid fee, link or QR code to pay | Free-hosting or odd-TLD link. TxDOT says it sends no texts or emails about past-due tolls; E-ZPass, FasTrak and courts warn the same way |
 | Tech support | Pop-up or call about a virus | Number to call, remote-access app (AnyDesk, TeamViewer, Quick Assist) |
 | Family emergency, grandparent, voice clone | Relative in jail or hospital, don't tell anyone | Secrecy plus urgency; call the relative on their known number |
 | Romance | Months of chat, then a crisis or investment | Never meets on live video |
@@ -16,6 +16,8 @@ The playbook behind most scams is the same: **create emotion (fear, greed, love,
 | Fake invoice / callback phishing | Charge for software, call to cancel | Phone number in a PDF or email body |
 | Business email compromise | Supplier or CEO changes bank details | Verify on a known number before paying |
 | Account takeover by code | "Send me the code I just sent you" | Codes are never shared |
+| Consent and device-code phishing | "Allow this app" or "enter this code" on a real sign-in page | No password asked, and a new password alone does not end the access |
+| Cash courier | Withdraw it or buy gold, someone will collect it, or mail it in a box | The FTC never tells anyone to do that; government and real firms never ask you to buy gold (FBI) |
 | Recovery scam | We can get your lost money back for a fee | Targets people already scammed |
 | QR code | Sticker on parking meters, letters | Pay only in the official app |
 | Charity after disasters | New charity name, urgent appeal | Check registries; give directly on the charity's own site |
@@ -26,7 +28,7 @@ The playbook behind most scams is the same: **create emotion (fear, greed, love,
 | Elicitation (profile building) | Friendly stranger, survey, quiz or "verify your details" call collecting small facts, no money asked | The facts answer security questions later. Verdict: Unclear, profile building. Ask: do they need this fact for the reason they gave? Pressing after a no is the sign |
 | Sextortion | Claims to have video, demands crypto | Usually bluff with a leaked password; don't pay, report |
 
-Irreversible payment methods are the strongest single tell: gift cards, crypto, wire, Zelle/Venmo/Cash App to strangers, cash couriers, gold bars. By total loss, bank transfers lead, then crypto (FTC 2025 data).
+Irreversible payment methods are the strongest single tell: gift cards, crypto, wire, Zelle/Venmo/Cash App to strangers, cash couriers, gold bars. By total loss, bank transfers lead, then crypto (FTC 2025 data). Imposters took $3.5 billion in 2025; reports of government imposters rose 40%, partly through fake toll texts (FTC, May 2026). Nearly 30% of people who lost money were first reached on social media (FTC, Apr 2026).
 
 ## Influence levers
 
