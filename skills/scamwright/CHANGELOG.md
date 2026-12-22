@@ -2,6 +2,10 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with its reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`) and lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`); test runs are in [TESTS.md](TESTS.md) (`T-`). Released versions: `CHANGELOG.md` in the repository root.
 
+### C-20261222-5 · 2026-12-22 · eval checks name the call they mean
+- because: 7 checks used the key `match`, which no runner reads, so any call of the tool passed; 2 said `absent`, so a prompt that must leave the skill alone was asked to call it. No version change.
+- files: evals/evals.json
+
 ### C-20261222-4 · 2026-12-22 · 0.4.1: the help explains every command
 - because: an agent that starts with `sw.py --help` saw how to call two commands, not what they are for.
 - files: skills/scamwright/scripts/sw.py, tests/test_help.py (new), version fields
