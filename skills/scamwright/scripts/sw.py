@@ -943,11 +943,11 @@ def show_url(r, indent=""):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("scan")
+    s = sub.add_parser("scan", help="red flags in a message or saved email, with the reason for each")
     s.add_argument("--text")
     s.add_argument("--file")
     s.add_argument("--json", action="store_true")
-    u = sub.add_parser("url")
+    u = sub.add_parser("url", help="what a link's address gives away, without opening it")
     u.add_argument("urls", nargs="+")
     u.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
