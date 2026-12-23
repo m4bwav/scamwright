@@ -11,6 +11,7 @@ Each channel's strongest signs of a scam, and how to verify. A good sign never c
 ## Email
 - Scam: the display name doesn't match the domain, answers go elsewhere, an attached web page, "your account will be closed", invoices for software you never bought ("call to cancel"), DocuSign/SharePoint lures, changed bank details from a "supplier", city permit fees quoting your real application (FBI, Mar 2026).
 - Real page, wrong purpose: a genuine Microsoft or Google screen that asks to let an unknown app read your mail (consent phishing), or a code from the message to type in at `microsoft.com/devicelogin`, which signs the sender in. The address is right and no password is asked, so look at what you are allowing (FBI, May and Sep 2026).
+- Real platform, a stranger's words: anybody can open a GitHub repository or a Jira help desk, and the platform then mails their commit message, project name or invitation from its own address, with SPF, DKIM and DMARC all passing. In one five-day sample 1.2% of the mail from `noreply@github.com` carried an "invoice" subject (Cisco Talos, Apr 2026). Judge the text the stranger could write, not the sender: a bill and a number to call do not belong in a code or help desk notification. An invitation nobody expected gives nothing until it is accepted, so leave it and block the inviter.
 - Ask for the full sender address or, better, the saved mail: `sw.py` reads its headers.
 - Verify: log in by typing the site, call a known number. Report as phishing in the mail app.
 

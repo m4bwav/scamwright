@@ -50,6 +50,13 @@ Testing (is the checker right):
 
 Newest first.
 
+### R-20261223-1 · 2026-12-23 · A genuine platform sender can carry a stranger's text
+- Summary: Platforms mail user-written fields (a commit message, a project name, a welcome text) from their own servers, so every sender check passes. Talos counted an "invoice" subject in 1.20% of the mail from noreply@github.com over five days, 2.89% on the worst one, and describes the same trick with Jira's customer invitations. How cheap it is on the invitation side: a public script loops over a list of names and has GitHub invite each one; GitHub allows 50 a day per repository. The email section asked for the sender and its headers and did not say that passing them settles nothing here. `sw.py scan` already rates made-up mails of both kinds "elevated" by their words, so only the reference changed.
+- Track: subject
+- Sources: https://blog.talosintelligence.com/weaponizing-saas-notification-pipelines/; https://docs.github.com/en/rest/collaborators/collaborators; https://github.com/ishandutta2007/Invite-GitHub-Users
+- Magnitude: 0.2
+- Applied: C-20261223-1
+
 ### R-20261222-1 · 2026-12-22 · The checker called real companies impostors and missed the copies
 - Summary: The released 0.3.0 was run on labelled data. It put a hard "wrong brand" flag on 5.2% of the 1,000 most visited domains, on 2.4% of the first 20,000 and on 29 of 50 hand-picked real addresses (citizensbank.com through "citi", groups.google.com through "ups", amazon.de), and named the wrong owner for 4.6% of a million domains. It missed 7 of 19 classic copies (`paypa1`, `arnazon`, `rnicrosoft`). It rated real one-time-code texts and a gift-card advert high, and 77% of real scam texts and 60% of real scam emails low. After the rewrite: 0 of 1,000 and 9 of 20,000, 0.4% wrong owners, no copy missed. On messages kept apart from tuning (1,897 texts, 396 emails) low fell to 38% and 23%. The two upper levels rose from 2% to 27% and from 4% to 37%. Hard flags on harmless messages, tuning ones included, fell from 541 to 16 of 19,683. Many texts in the sets had their link cut out and some "scam" labels are genuine service messages, so the low share is a pessimistic number.
 - Track: testing
