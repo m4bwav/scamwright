@@ -32,6 +32,16 @@ because: scamwright named fear and urgency but none of the other levers. Source:
 files: references/patterns.md, scripts/sw.py, tests/test_sw.py.
 Influence levers table and elicitation row; `scarcity`, `reciprocity`, `social-proof` flags at weight 1 with false-positive tests.
 
+### C-20261215-3 · 2026-12-15 · 0.3.0: sw.py scan flags fake software downloads (repository archives, cracks, cheats, paste-a-command)
+- because: R-20261215-1; the README of a fake repository that spreads malware scored low, 0 points
+- files: SKILL.md, references/channels.md, scripts/sw.py
+- New signs: `repo-archive` and `file-download` on links, `generic-archive`, `archive-password`, `av-off`, `warning-bypass`, `crack`, `cheat`, `paste-command` (ClickFix), `obfuscated-command` (hard) and the combination `download-lure`. A link with a port followed by a backtick no longer stops the scan. channels.md has a section on software downloads.
+
+### C-20261215-2 · 2026-12-15 · 0.3.0: sw.py scan reads the message as a person sees it (hidden text)
+- because: split red-flag words went from 0 of 5 to 5 of 5 caught on hand-made fixtures, with 0 of 8 false alarms on clean text that carries the same code points
+- files: SKILL.md, scripts/sw.py
+- Invisible characters inside words are dropped before matching (`hidden-chars`), a left-to-right or right-to-left override is quoted in its real order (`reversed-text`), and text in Unicode tag characters is decoded and shown as a hard flag (`hidden-tags`). Idea from the issue sanitizer of Dyad, written fresh.
+
 ### C-20261215-1 · 2026-12-15 · Fake software downloads
 because: R-20261215-1.
 files: references/channels.md, scripts/sw.py, tests/test_sw.py.
