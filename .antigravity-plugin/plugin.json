@@ -1,0 +1,10 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "scamwright",
+  "description": "Scam defence for texts, emails, letters, phone calls, voicemails, people at the door, websites, marketplace deals and messages from 'friends': reads what arrived, runs a stdlib checker for red flags, links and senders, gives a plain verdict (scam, likely scam, unclear, likely legit) with the evidence, the safe next step, how to verify through a channel you trust, and what to do if you already clicked, paid or shared. Evergreen.",
+  "author": {
+    "name": "Mark Rogers"
+  },
+  "repository": "https://github.com/m4bwav/scamwright",
+  "license": "MIT"
+}
