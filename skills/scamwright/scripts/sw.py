@@ -287,7 +287,8 @@ FLAGS = [
      r"\b(?:work(?:ing)? from home|wfh|remote job|earn (?:up to )?(?:[$£€₹]|rs\.?|usd)? ?\d[\d,.]*|task(?:s)? (?:commission|platform)|optimi[sz]ation tasks?|(?:part|full)[- ]time (?:job|work|position|remote)|(?:remote|online|flexible|home[- ]based) (?:job|work|position|role|task|opportunit)\w*|no experience (?:needed|required|necessary)|daily (?:salary|income|pay|wages?))\b"
      r"|(?:[$£€₹]|\brs\.? ?|\busd ?)\d[\d,.]*[^.\n]{0,20}(?:\b(?:per|a|every)\b|/) ?(?:day|hour|week|daily)\b"),
     (2, "investment", "guaranteed or high investment returns",
-     r"\b(?:guaranteed (?:returns?|profits?)|risk[- ]free|double your (?:money|investment)|\d{2,}% (?:returns?|profits?)|(?:stock|trading|investment|crypto) (?:tips?|signals?|group|mentor|platform))\b"),
+     r"\b(?:guaranteed (?:returns?|profits?)|risk[- ]free|double your (?:money|investment)|\d{2,}% (?:returns?|profits?)|(?:stock|trading|investment|crypto) (?:tips?|signals?|group|mentor|platform))\b"
+     r"|\b(?:invest\w*|fund|returns?|profits?|payouts?|pays?)\b[^\n]{0,80}\d ?(?:%|percent|per cent) (?:a|per|each|every) (?:day|week|month)\b"),
     # rental and marketplace (idea: fredy rental-scam signals, clean room; FTC rental-listing advice)
     (2, "owner-away", "owner abroad or can't show the place", r"\b(out of (the )?(country|town|state)|overseas|abroad|mission(ary)? trip|deployed|relocated)\b[^.\n]{0,80}\b(show|view|see|tour|meet)\b|\b(can(no|')?t|unable to|not able to) (show|meet)\b"),
     (2, "sight-unseen", "pay before viewing, keys by mail", r"\b(mail|ship|post|send) (you )?the keys\b|\bsight unseen\b|\bbefore (you )?(see|view|tour)(ing)?\b|\b(deposit|first month)\b[^.\n]{0,60}\b(hold|reserve|secure) (it|the (unit|house|apartment|place))\b"),

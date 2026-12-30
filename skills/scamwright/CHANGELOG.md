@@ -2,6 +2,11 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with its reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`) and lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`); test runs are in [TESTS.md](TESTS.md) (`T-`). Released versions: `CHANGELOG.md` in the repository root.
 
+### C-20261230-1 · 2026-12-30 · 0.4.2: a fund that pays old investors with new money
+because: R-20261230-1; the only investment rows were chat friendships that end in a trading app.
+files: references/patterns.md (Scam families), scripts/sw.py (investment flag), tests/test_known_answers.py, version fields
+One row for Ponzi schemes and the friend or church they travel through. The flag takes a return quoted by the day, week or month
+
 ### C-20261222-5 · 2026-12-22 · eval checks name the call they mean
 - because: 7 checks used the key `match`, which no runner reads, so any call of the tool passed; 2 said `absent`, so a prompt that must leave the skill alone was asked to call it. No version change.
 - files: evals/evals.json
