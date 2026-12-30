@@ -209,6 +209,8 @@ BLOCKED = r"(?:locked|blocked|suspend(?:ed)?|suspension|frozen|disabled|on hold|
 FEE = r"(?:tolls?|balance|fees?|invoices?|bills?|fines?|dut(?:y|ies)|charges?|postage|tax(?:es)?|penalt(?:y|ies)|parking|amount|tickets?|payments?|citations?|violations?)"
 PARCELS = r"(?:packages?|parcels?|shipments?|deliver(?:y|ies)|items?|orders?|mail)"
 CARDS = r"(?:google ?play|itunes|steam|apple|razer(?: gold)?|vanilla|ebay|sephora|target|walmart|amazon|visa|nordstrom)"
+COST = r"\b(?:fees?|tax(?:es)?|balances?|rent|loans?|ap[ry]|penalt(?:y|ies)|cash ?back|inflation|sales|wages?|salar(?:y|ies)|discount|off)\b"
+EACH = r"(?:(?:a|per|each|every) (?:day|week|month)|daily|weekly|monthly)"
 
 FLAGS = [
     # (weight, code, label, regex)
@@ -288,7 +290,10 @@ FLAGS = [
      r"|(?:[$£€₹]|\brs\.? ?|\busd ?)\d[\d,.]*[^.\n]{0,20}(?:\b(?:per|a|every)\b|/) ?(?:day|hour|week|daily)\b"),
     (2, "investment", "guaranteed or high investment returns",
      r"\b(?:guaranteed (?:returns?|profits?)|risk[- ]free|double your (?:money|investment)|\d{2,}% (?:returns?|profits?)|(?:stock|trading|investment|crypto) (?:tips?|signals?|group|mentor|platform))\b"
-     r"|\b(?:invest\w*|fund|returns?|profits?|payouts?|pays?)\b[^\n]{0,80}\d ?(?:%|percent|per cent) (?:a|per|each|every) (?:day|week|month)\b"),
+     # a return quoted by the day, week or month; COST words near it mean a fee, a loan, wages or a bank's own rate
+     r"|\b(?<!account )(?<!card )(?:invest\w*|fund|returns?|profits?|payouts?|pa(?:ys?|id)|earn\w*|receiv\w*|members|get|gives?|send)\b(?:(?!" + COST + r")[^\n]){0,80}\d ?(?:%|percent|per cent),? (?:back |profit |returns? )?" + EACH + r"\b(?![^\n]{0,40}" + COST + r")"
+     r"|\b(?:daily|weekly|monthly) (?:income|dividends?|returns?|payouts?|profits?) of (?:up to )?\d[\d.]* ?(?:%|percent|per cent)"
+     r"|\d ?(?:%|percent|per cent),? " + EACH + r"\b[^\n]{0,20}\bon (?:your|the) (?:capital|deposit|investment|money)\b"),
     # rental and marketplace (idea: fredy rental-scam signals, clean room; FTC rental-listing advice)
     (2, "owner-away", "owner abroad or can't show the place", r"\b(out of (the )?(country|town|state)|overseas|abroad|mission(ary)? trip|deployed|relocated)\b[^.\n]{0,80}\b(show|view|see|tour|meet)\b|\b(can(no|')?t|unable to|not able to) (show|meet)\b"),
     (2, "sight-unseen", "pay before viewing, keys by mail", r"\b(mail|ship|post|send) (you )?the keys\b|\bsight unseen\b|\bbefore (you )?(see|view|tour)(ing)?\b|\b(deposit|first month)\b[^.\n]{0,60}\b(hold|reserve|secure) (it|the (unit|house|apartment|place))\b"),
