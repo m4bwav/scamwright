@@ -24,6 +24,8 @@ claude plugin marketplace add m4bwav/scamwright
 claude plugin install scamwright@scamwright
 ```
 
+Google Antigravity: `agy plugin install https://github.com/m4bwav/scamwright`.
+
 The checker needs Python 3.10 or later and nothing else. Other agents (Copilot, Codex, Cursor, Gemini CLI) can read `skills/scamwright/SKILL.md` and run the script directly.
 
 ## Try it
