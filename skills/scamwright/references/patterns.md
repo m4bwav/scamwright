@@ -10,6 +10,7 @@ The playbook behind most scams is the same: **create emotion (fear, greed, love,
 | Family emergency, grandparent, voice clone | Relative in jail or hospital, don't tell anyone | Secrecy plus urgency; call the relative on their known number |
 | Romance | Months of chat, then a crisis or investment | Never meets on live video |
 | Pig butchering (investment) | Wrong-number text becomes a friendship, then a trading app | Profits you can't withdraw without "taxes" or "fees" |
+| Ponzi scheme, often through a friend, a church or a club | A fund or property deal that already pays people you know, high or strangely steady; leave the payouts in and earn more | Payouts nobody ties to what the business earned: new money pays the old. A friend who was paid proves nothing, he may be a victim too. Ask for the business's own accounts and look up the seller on investor.gov |
 | Job and task scams | Easy remote work, pay to unlock tasks | You pay the employer |
 | Fake check / overpayment | Check for more than owed, send back the difference | The check bounces days later |
 | Prize, lottery, sweepstakes | You won, pay fees or taxes first | Real prizes never cost money |

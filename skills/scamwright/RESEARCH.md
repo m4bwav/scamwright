@@ -50,6 +50,13 @@ Testing (is the checker right):
 
 Newest first.
 
+### R-20261230-1 · 2026-12-30 · Payouts are no proof of a business
+- Summary: Brian Burke, *The Hands-Off Investor* (2020, ch. 19), tells investors in property funds to hold each payout against the cash the property earned; more than that, with no refinance behind it, is a warning up to a Ponzi scheme. The SEC's pages for investors name the same thing: old investors paid with new money, high returns with little or no risk, promoters who urge people to roll payouts over. `sw.py scan` gave a made-up invitation of this kind no point at all; a return quoted by the day, week or month now counts as the investment flag.
+- Track: subject
+- Sources: https://www.investor.gov/protect-your-investments/fraud/types-fraud/ponzi-scheme (read through a search result; the page itself refuses scripts)
+- Magnitude: 0.1
+- Applied: C-20261230-1
+
 ### R-20261223-1 · 2026-12-23 · A genuine platform sender can carry a stranger's text
 - Summary: Platforms mail user-written fields (a commit message, a project name, a welcome text) from their own servers, so every sender check passes. Talos counted an "invoice" subject in 1.20% of the mail from noreply@github.com over five days, 2.89% on the worst one, and describes the same trick with Jira's customer invitations. How cheap it is on the invitation side: a public script loops over a list of names and has GitHub invite each one; GitHub allows 50 a day per repository. The email section asked for the sender and its headers and did not say that passing them settles nothing here. `sw.py scan` already rates made-up mails of both kinds "elevated" by their words, so only the reference changed.
 - Track: subject

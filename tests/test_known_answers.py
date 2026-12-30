@@ -295,5 +295,20 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(len(json.loads(self.run_sw("url", "--json", "https://a.example/", "https://b.example/").stdout)), 2)
 
 
+
+class SteadyPayouts(unittest.TestCase):
+    def test_a_return_by_the_month_is_flagged(self):
+        for t in ("My friend from church has been in this fund for two years and it pays him 2% every month like clockwork.",
+                  "Our investors get their money back at 1.5 percent per week.", "Returns of 3% a day, paid out on Fridays.",
+                  "Join our real estate club, members receive 3% monthly on what they put in.", "Weekly dividends of 1.2% on your deposit, principal returned any time.",
+                  "You earn 0.8% daily, compounded, for 200 days.", "Put $5,000 in and get 1.5% back every week until you withdraw.", "Fixed monthly income of 5% on your capital."):
+            self.assertIn("investment", codes(t), t)
+
+    def test_fees_interest_and_growth_stay_quiet(self):
+        for t in ("The savings account pays 4.1% a year.", "A late fee of 2% per month applies to unpaid balances.", "The fund returned 7% last year.",
+                  "Sales grew 3% every month this spring.", "Tenants pay a late fee of 1% per day after the fifth.",
+                  "The savings account pays 0.35% a month, 4.2% APY.", "The fund's fee is 0.1% per month.", "Our payroll provider pays weekly; tax is 7.65% every week on gross pay."):
+            self.assertNotIn("investment", codes(t), t)
+
 if __name__ == "__main__":
     unittest.main()

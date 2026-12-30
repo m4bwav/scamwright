@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2 (2026-12-30)
+
+- Scam families: a row for Ponzi schemes, which often arrive through a friend, a church or a club. `sw.py scan` flags a return quoted by the day, week or month.
+- Email: a genuine platform notification can carry a stranger's text, so a passed sender check settles nothing there.
+- Installs in Google Antigravity.
+
 ## 0.4.1 (2026-12-22)
 
 - `sw.py --help` says what each of its 2 commands does. Before, it showed only how to call them.
