@@ -213,7 +213,8 @@ COST = r"\b(?:fees?|tax(?:es)?|balances?|rent|loans?|ap[ry]|penalt(?:y|ies)|cash
 PLOT = (r"plots?\b|lots\b(?! (?:of|to|more)\b)|(?:building|residential|vacant|one|per|home|corner|each) lots?\b|(?:half[- ])?acres?\b|acreage\b|farm ?land\b|green ?belt\b"
         r"|(?:raw|undeveloped|agricultural|strategic|building|parcels? of|pieces? of) land\b|land (?:bank(?:ing)?|plots?|investments?|opportunit\w+)\b")
 PERMIT = (r"planning\b(?! (?:for|to|on|a)\b)|re-?zon(?:e[ds]?|ing)\b|zon(?:ed|ing)\b|building (?:permits?|permission|approval)\b|permission to build\b|(?:approv|earmark|releas)\w* (?:for )?(?:\w+ ){0,2}(?:hous|home|build|develop)\w*"
-          r"|(?:right|next) in the path of (?:growth|development)\b|(?:will|going to|about to|set to) be developed\b")
+          r"|(?:right|next) in the path of (?:growth|development)\b|(?:will|going to|about to|set to) be developed\b"
+          r"|(?:get|gets|given|receives?) permission\b(?! (?:to|from)\b)|(?:master ?|local )plan\b(?! (?:to|for)\b)|(?:houses|homes|flats) (?:will|are going to|are to) be built\b")
 HOPED = r"(?:expect\w*|(?<!your )future|released?|before|once|when|will|would|could|can|after|pending|coming|about to|certain|imminent|formality|matter of time|going to|set to|(?:be|being|get) (?:\w+ )?(?:re-?)?zoned|path of)\b"  # a listing that has its permission stays quiet
 GAIN = (r"invest\w*|profits?\b|returns? of\b|doubl(?:e|es|ed|ing)\b|tripl\w+|quadrupl\w+|resell\b|sell (?:it |them )?on\b|(?:\d+|two|three|four|five|ten|several|many)(?: times|x|-fold)\b|windfall\b"
         r"|(?:value|price|worth)s? (?:\w+ ){0,3}(?:soar|jump|rise|climb|shoot|explode|skyrocket|go up|goes up)\w*|(?:soar|skyrocket|shoot up|jump)\w* in (?:value|price)\b")

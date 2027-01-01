@@ -303,6 +303,8 @@ class LandPlots(unittest.TestCase):
                   "Invest in raw land in Arizona, $99 down, $99 a month. Right in the path of growth, values are set to soar.",
                   "A man at a seminar offered me a plot in a field. He said the council will approve houses there and I could sell it for ten times what I pay.",
                   "We hold title to greenbelt acreage being released for housing. Get in before the price rises. Minimum investment 12,000 euros.",
+                  "A handful of plots left. The local plan is being reviewed, and once the land gets permission each plot could be worth five times what you pay.",
+                  "Guaranteed buy back! Purchase a plot in our field now. Houses will be built here soon, and a builder will buy you out at a huge profit.",
                   "Your plot at Meadow View: a developer wants to buy it now that planning was granted. Pay the 2,400 transfer fee to release your profit."):
             self.assertIn("land-plot", codes(t), t)
 
@@ -313,6 +315,8 @@ class LandPlots(unittest.TestCase):
                   "Our investors' meeting is Tuesday. Lots to cover: planning for the new year and the office move.",
                   "I invest in rentals. Do you know if the duplex on Pine is zoned for short-term lets?", "Parking lots near the stadium double their prices on game days.",
                   "Great investment! 5.2 acres zoned commercial with highway frontage. $410,000.", "Building plot with full planning permission for a three-bed house, 0.3 acres. Ideal investment.",
+                  "Children must get permission to enter the garden plots, and adults could help water twice a week. It doubles the harvest.",
+                  "The local plan is open for comment until May. It covers 400 acres north of the river and would allow a new school.",
                   "Buyer to verify zoning. 1 acre, owner financing, invest in your future!"):
             self.assertNotIn("land-plot", codes(t), t)
 
