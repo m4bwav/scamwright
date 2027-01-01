@@ -2,6 +2,11 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with its reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`) and lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`); test runs are in [TESTS.md](TESTS.md) (`T-`). Released versions: `CHANGELOG.md` in the repository root.
 
+### C-20270101-1 · 2027-01-01 · 0.4.3: plots of land sold on the hope of a building permission
+because: R-20270101-1; the pages knew people who pose as the owner of a vacant lot, not this.
+files: references/patterns.md (Scam families), scripts/sw.py (flag land-plot), tests/test_known_answers.py, evals/evals.json (trigger-land), version fields
+The flag wants land, a permission, a word that says the permission is still to come, and a gain, within 250 characters. On two sets of sentences made for a check it marks 8 of 11 offers and 1 of 12 harmless ones (a neighbour who sold two acres), so read the text before you call it a scam; it is quiet on ten ordinary land listings ("zoned commercial, great investment") and on all 5,574 texts of the UCI SMS collection
+
 ### C-20261230-1 · 2026-12-30 · 0.4.2: a fund that pays old investors with new money
 because: R-20261230-1; the only investment rows were chat friendships that end in a trading app.
 files: references/patterns.md (Scam families), scripts/sw.py (investment flag), tests/test_known_answers.py, version fields
