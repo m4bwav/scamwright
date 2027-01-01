@@ -50,6 +50,13 @@ Testing (is the checker right):
 
 Newest first.
 
+### R-20270101-1 · 2027-01-01 · Land banking: a field cut into plots
+- Summary: The FCA describes firms that divide land into small plots and sell them to investors who expect a rise once it can be built on. Contact is mostly unasked (phone, mail, seminar, search ads); success hangs on a planning permission that is often never applied for, the land often lies in a protected area, and a second scam offers to buy the plot back or recover the loss for a fee. Land sales as such are not regulated by the FCA, a pooled scheme is. It says to ask the local council. The US Postal Inspection Service names brochures for remote land that cannot be resold and says to see the land before signing. 15 USC 1703: a contract for a lot that is not exempt can be revoked until midnight of the seventh day after signing, and within two years when the property report was not given before. Small sales are exempt (section 1702), so the page says "if the developer owed you a property report". The seed: Real Estate Concepts: A Handbook, 8.13.
+- Track: subject
+- Sources: https://www.fca.org.uk/consumers/land-banking-investment-scams, https://www.uspis.gov/news/scam-article/land-sale-scam, https://www.govinfo.gov/content/pkg/USCODE-2022-title15/html/USCODE-2022-title15-chap42-sec1703.htm
+- Magnitude: 0.1
+- Applied: C-20270101-1
+
 ### R-20261230-1 · 2026-12-30 · Payouts are no proof of a business
 - Summary: Brian Burke, *The Hands-Off Investor* (2020, ch. 19), tells investors in property funds to hold each payout against the cash the property earned; more than that, with no refinance behind it, is a warning up to a Ponzi scheme. The SEC's pages for investors name the same thing: old investors paid with new money, high returns with little or no risk, promoters who urge people to roll payouts over. `sw.py scan` gave a made-up invitation of this kind no point at all; a return quoted by the day, week or month now counts as the investment flag.
 - Track: subject

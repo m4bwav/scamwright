@@ -296,6 +296,27 @@ class CommandLine(unittest.TestCase):
 
 
 
+class LandPlots(unittest.TestCase):
+    def test_plots_sold_on_a_coming_permission_are_flagged(self):
+        for t in ("Own a quarter-acre plot outside Cambridge for \u00a39,500. Planning permission is expected within 18 months and your plot could be worth ten times as much.",
+                  "We have divided prime farmland into 40 plots. Once the council rezones it, investors will double their money.",
+                  "Invest in raw land in Arizona, $99 down, $99 a month. Right in the path of growth, values are set to soar.",
+                  "A man at a seminar offered me a plot in a field. He said the council will approve houses there and I could sell it for ten times what I pay.",
+                  "We hold title to greenbelt acreage being released for housing. Get in before the price rises. Minimum investment 12,000 euros.",
+                  "Your plot at Meadow View: a developer wants to buy it now that planning was granted. Pay the 2,400 transfer fee to release your profit."):
+            self.assertIn("land-plot", codes(t), t)
+
+    def test_zoning_notices_listings_and_gardens_stay_quiet(self):
+        for t in ("Hearing notice: applicant requests rezoning from RR to MF-4 on 12.3 acres. Staff recommends approval.",
+                  "Your building permit for lot 14 was approved. Pay the $85 fee at the counter.", "Lot 7, 1.2 acres, zoned R-2, utilities at the street, asking $95,000.",
+                  "3 bed house on a half-acre lot, zoned residential, $320,000, open house Sunday.", "Farmland values in Iowa fell 4 percent last year.",
+                  "Our investors' meeting is Tuesday. Lots to cover: planning for the new year and the office move.",
+                  "I invest in rentals. Do you know if the duplex on Pine is zoned for short-term lets?", "Parking lots near the stadium double their prices on game days.",
+                  "Great investment! 5.2 acres zoned commercial with highway frontage. $410,000.", "Building plot with full planning permission for a three-bed house, 0.3 acres. Ideal investment.",
+                  "Buyer to verify zoning. 1 acre, owner financing, invest in your future!"):
+            self.assertNotIn("land-plot", codes(t), t)
+
+
 class SteadyPayouts(unittest.TestCase):
     def test_a_return_by_the_month_is_flagged(self):
         for t in ("My friend from church has been in this fund for two years and it pays him 2% every month like clockwork.",

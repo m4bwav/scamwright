@@ -210,6 +210,13 @@ FEE = r"(?:tolls?|balance|fees?|invoices?|bills?|fines?|dut(?:y|ies)|charges?|po
 PARCELS = r"(?:packages?|parcels?|shipments?|deliver(?:y|ies)|items?|orders?|mail)"
 CARDS = r"(?:google ?play|itunes|steam|apple|razer(?: gold)?|vanilla|ebay|sephora|target|walmart|amazon|visa|nordstrom)"
 COST = r"\b(?:fees?|tax(?:es)?|balances?|rent|loans?|ap[ry]|penalt(?:y|ies)|cash ?back|inflation|sales|wages?|salar(?:y|ies)|discount|off)\b"
+PLOT = (r"plots?\b|lots\b(?! (?:of|to|more)\b)|(?:building|residential|vacant|one|per|home|corner|each) lots?\b|(?:half[- ])?acres?\b|acreage\b|farm ?land\b|green ?belt\b"
+        r"|(?:raw|undeveloped|agricultural|strategic|building|parcels? of|pieces? of) land\b|land (?:bank(?:ing)?|plots?|investments?|opportunit\w+)\b")
+PERMIT = (r"planning\b(?! (?:for|to|on|a)\b)|re-?zon(?:e[ds]?|ing)\b|zon(?:ed|ing)\b|building (?:permits?|permission|approval)\b|permission to build\b|(?:approv|earmark|releas)\w* (?:for )?(?:\w+ ){0,2}(?:hous|home|build|develop)\w*"
+          r"|(?:right|next) in the path of (?:growth|development)\b|(?:will|going to|about to|set to) be developed\b")
+HOPED = r"(?:expect\w*|(?<!your )future|released?|before|once|when|will|would|could|can|after|pending|coming|about to|certain|imminent|formality|matter of time|going to|set to|(?:be|being|get) (?:\w+ )?(?:re-?)?zoned|path of)\b"  # a listing that has its permission stays quiet
+GAIN = (r"invest\w*|profits?\b|returns? of\b|doubl(?:e|es|ed|ing)\b|tripl\w+|quadrupl\w+|resell\b|sell (?:it |them )?on\b|(?:\d+|two|three|four|five|ten|several|many)(?: times|x|-fold)\b|windfall\b"
+        r"|(?:value|price|worth)s? (?:\w+ ){0,3}(?:soar|jump|rise|climb|shoot|explode|skyrocket|go up|goes up)\w*|(?:soar|skyrocket|shoot up|jump)\w* in (?:value|price)\b")
 EACH = r"(?:(?:a|per|each|every) (?:day|week|month)|daily|weekly|monthly)"
 
 FLAGS = [
@@ -294,6 +301,9 @@ FLAGS = [
      r"|\b(?<!account )(?<!card )(?:invest\w*|fund|returns?|profits?|payouts?|pa(?:ys?|id)|earn\w*|receiv\w*|members|get|gives?|send)\b(?:(?!" + COST + r")[^\n]){0,80}\d ?(?:%|percent|per cent),? (?:back |profit |returns? )?" + EACH + r"\b(?![^\n]{0,40}" + COST + r")"
      r"|\b(?:daily|weekly|monthly) (?:income|dividends?|returns?|payouts?|profits?) of (?:up to )?\d[\d.]* ?(?:%|percent|per cent)"
      r"|\d ?(?:%|percent|per cent),? " + EACH + r"\b[^\n]{0,20}\bon (?:your|the) (?:capital|deposit|investment|money)\b"),
+    # small plots sold as an investment: land, a permission to build that is still hoped for, and a gain, in any order within 250 characters
+    (2, "land-plot", "plots of land sold on the hope of a permission to build",
+     r"\b(?=(?:" + "|".join((PLOT, PERMIT, HOPED, GAIN)) + r"))(?=[\s\S]{0,250}?\b(?:" + HOPED + r"))(?=[\s\S]{0,250}?\b(?:" + PLOT + r"))(?=[\s\S]{0,250}?\b(?:" + PERMIT + r"))(?=[\s\S]{0,250}?\b(?:" + GAIN + r"))[\w-]+"),
     # rental and marketplace (idea: fredy rental-scam signals, clean room; FTC rental-listing advice)
     (2, "owner-away", "owner abroad or can't show the place", r"\b(out of (the )?(country|town|state)|overseas|abroad|mission(ary)? trip|deployed|relocated)\b[^.\n]{0,80}\b(show|view|see|tour|meet)\b|\b(can(no|')?t|unable to|not able to) (show|meet)\b"),
     (2, "sight-unseen", "pay before viewing, keys by mail", r"\b(mail|ship|post|send) (you )?the keys\b|\bsight unseen\b|\bbefore (you )?(see|view|tour)(ing)?\b|\b(deposit|first month)\b[^.\n]{0,60}\b(hold|reserve|secure) (it|the (unit|house|apartment|place))\b"),

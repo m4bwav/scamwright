@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3 (2027-01-01)
+
+- Scam families: a row for land banking, small plots of land sold on the promise of a building permission, with what to ask and how long a US contract can be cancelled. `sw.py scan` flags such an offer.
+
 ## 0.4.2 (2026-12-30)
 
 - Scam families: a row for Ponzi schemes, which often arrive through a friend, a church or a club. `sw.py scan` flags a return quoted by the day, week or month.
