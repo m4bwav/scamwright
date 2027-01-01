@@ -1,32 +1,33 @@
-"""Wiki verification for scamwright 0.2.1: runs every example shown on the wiki against sw.py.
+"""Wiki verification: runs every example that the wiki pages show and compares it with the output on the page.
 
-Usage: python 2026-12-05-wiki-verify.py <path to sw.py>
+Usage: python 2026-12-05-wiki-verify.py <folder of the released repository> <wiki folder>
+
+An example is a ```sh block followed by a ```text block. Blocks after an "outputs: skip" comment are left out. The saved email
+on Checker-Commands is written to message.eml in the repository folder, so give it an unpacked release and no working copy.
+Exit 1 when an output differs; the difference is printed. Until 0.2.1 this file held the cases itself and fell behind the pages.
 """
+import re
 import subprocess
 import sys
+from pathlib import Path
 
-SW = sys.argv[1]
-CASES = [
-    ("toll", ["scan", "--text", "TxTag: You have an unpaid toll balance of $4.35. Pay now: https://txtag-pay.top/pay"]),
-    ("irs-gift", ["scan", "--text", "This is the IRS. You owe back taxes. Buy Google Play gift cards and read me the numbers or a warrant will be issued."]),
-    ("rental", ["scan", "--text", "I'm working overseas right now so I can't show you the apartment. Wire the deposit to hold it and I'll mail you the keys."]),
-    ("petition", ["scan", "--text", "Hey Sam! This is Dana with Civic Voices. Sign the petition today - civicvoices.info/k3Zp Reply STOP to unsubscribe"]),
-    ("url-paypal", ["url", "https://paypal-secure-login.com/x"]),
-    ("url-several", ["url", "https://pollsample-research.netlify.app/hd-7/?id=QX7RB2KD", "http://192.168.4.20:8080/login", "https://www.usps.com/"]),
-    ("url-at", ["url", "https://www.chase.com@evil.example/login"]),
-    ("url-json", ["url", "--json", "bit.ly/3xYz"]),
-]
-
-for name, args in CASES:
-    print(f"=== {name}: sw.py {' '.join(args)}")
-    r = subprocess.run([sys.executable, "-I", SW] + args, capture_output=True, text=True, encoding="utf-8")
-    sys.stdout.write(r.stdout)
-    if r.stderr:
-        sys.stdout.write("stderr: " + r.stderr)
-    print(f"exit: {r.returncode}")
-# stdin case
-print("=== stdin: sw.py scan < message")
-r = subprocess.run([sys.executable, "-I", SW, "scan"], input="Dear customer, your account has been locked. Click here to verify your account.",
-                   capture_output=True, text=True, encoding="utf-8")
-sys.stdout.write(r.stdout)
-print(f"exit: {r.returncode}")
+ROOT, WIKI = Path(sys.argv[1]).resolve(), Path(sys.argv[2])
+sys.stdout.reconfigure(encoding="utf-8")
+ran = bad = 0
+for page in sorted(WIKI.glob("*.md")):
+    text = page.read_text(encoding="utf-8")
+    mail = re.search(r"in `message\.eml`:.*?```text\n(.*?)```", text, re.S)
+    if mail:
+        (ROOT / "message.eml").write_text(mail[1], encoding="utf-8", newline="\n")
+    for cmd, want in re.findall(r"```sh\n([^`]*?sw\.py[^`]*?)\n```\n\n```text\n(.*?)\n```", text, re.S):
+        stdin, _, line = cmd.rpartition(" | ")
+        args = [re.sub(r'\\"', '"', a or b) for a, b in re.findall(r'"([^"]*)"|(\S+)', line)][1:]
+        r = subprocess.run([sys.executable, "-X", "utf8", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                           input=stdin.split('"')[1] if stdin else None)
+        got = (r.stdout + r.stderr).rstrip()
+        ran += 1
+        same = got == want.rstrip()
+        bad += not same
+        print(f"=== {page.stem}: {cmd}\n{got}\n{'' if same else f'DIFFERS from the page:{chr(10)}{want}{chr(10)}'}")
+print(f"{ran} examples, {bad} differ")
+sys.exit(bad > 0)

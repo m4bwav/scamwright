@@ -1,53 +1,104 @@
-=== toll: sw.py scan --text TxTag: You have an unpaid toll balance of $4.35. Pay now: https://txtag-pay.top/pay
-risk: high  score: 6  hard red flag: yes
-  [2] small unpaid toll, fee or delivery charge   "unpaid toll"
+=== Checker-Commands: python skills/scamwright/scripts/sw.py scan --text "TxTag: You have an unpaid toll balance. Pay now: https://txtag-pay.top/pay"
+risk: high  score: 11  hard red flag: yes
+  [2] a deadline to act on   "Pay now"
+  [2] small unpaid toll, fee or delivery charge   "unpaid toll balance"
+  [2] a problem or a reward plus a link that is no known official address   "txtag-pay.top"
+  [1] asks you to click or tap a link   "now: https://"
   https://txtag-pay.top/pay  host=txtag-pay.top  domain=txtag-pay.top  score=4
-    [3] names 'txtag' but the domain is txtag-pay.top, not txtag.org
+    [3] names 'txtag' but the domain is txtag-pay.top, not txtag.org, txdot.gov
     [1] .top is a cheap TLD often used in scams (many legit sites use it too)
 Heuristic hint only. Verify the sender and domain before giving a verdict.
-exit: 0
-=== irs-gift: sw.py scan --text This is the IRS. You owe back taxes. Buy Google Play gift cards and read me the numbers or a warrant will be issued.
+
+=== Checker-Commands: python skills/scamwright/scripts/sw.py scan --text "This is the IRS. You owe back taxes. Buy Google Play gift cards and read me the numbers or a warrant will be issued."
 risk: high  score: 5  hard red flag: yes
-  [3] asks for gift cards   "gift cards"
+  [3] asks for gift cards or their numbers   "Buy Google Play gift cards"
   [2] threat of arrest, warrant or legal action   "warrant"
 Heuristic hint only. Verify the sender and domain before giving a verdict.
-exit: 0
-=== rental: sw.py scan --text I'm working overseas right now so I can't show you the apartment. Wire the deposit to hold it and I'll mail you the keys.
-risk: elevated  score: 7  hard red flag: no
+
+=== Checker-Commands: python skills/scamwright/scripts/sw.py scan --text "I'm working overseas right now so I can't show you the apartment. Wire the deposit to hold it and I'll mail you the keys."
+risk: high  score: 11  hard red flag: yes
+  [3] wire or 'safe account' transfer   "Wire the deposit"
   [3] absent owner plus pay before viewing   ""
   [2] owner abroad or can't show the place   "overseas right now so I can't show"
   [2] pay before viewing, keys by mail   "deposit to hold it"
+  [1] a payment to reserve or hold something   "deposit to hold it"
 Heuristic hint only. Verify the sender and domain before giving a verdict.
-exit: 0
-=== petition: sw.py scan --text Hey Sam! This is Dana with Civic Voices. Sign the petition today - civicvoices.info/k3Zp Reply STOP to unsubscribe
+
+=== Checker-Commands: python skills/scamwright/scripts/sw.py scan --text "A friend from church is already in. Our fund pays members 4% a week, and you can leave the payouts in and earn more."
+risk: some  score: 2  hard red flag: no
+  [2] guaranteed or high investment returns   "fund pays members 4% a week"
+Heuristic hint only. Verify the sender and domain before giving a verdict.
+
+=== Checker-Commands: python skills/scamwright/scripts/sw.py scan --text "Half-acre plots at the edge of town from 9,500. The land will be rezoned soon and could be worth five times the price."
+risk: some  score: 2  hard red flag: no
+  [2] plots of land sold on the hope of a permission to build   "Half-acre"
+Heuristic hint only. Verify the sender and domain before giving a verdict.
+
+=== Checker-Commands: python skills/scamwright/scripts/sw.py scan --text "For sale: two acres, zoned residential, well and power on site. 48,000 or best offer."
+risk: low  score: 0  hard red flag: no
+Little or nothing matched. That is no sign of safety: check who sent it and what they want.
+
+=== Checker-Commands: python skills/scamwright/scripts/sw.py scan --file message.eml
+risk: high  score: 11  hard red flag: yes
+  [3] calls itself 'PayPal Support' but writes from a free outlook.com address   "billing.paypal@outlook.com"
+  [3] the link reads paypal.com but goes to account-check.example (newsletters do this through their mail service)   "https://www.paypal.com/restore"
+  [2] account locked, suspended or unusual activity   "account has been limited"
+  [2] a problem or a reward plus a link that is no known official address   "account-check.example"
+  [1] answers go to another domain (payments-desk.example)   "claims@payments-desk.example"
+  https://account-check.example/pp  host=account-check.example  domain=account-check.example  score=0
+    no offline red flags (still check the domain belongs to the sender)
+  https://www.paypal.com/restore  host=www.paypal.com  domain=paypal.com  score=0  known address of paypal
+    no offline red flags (still check the domain belongs to the sender)
+Heuristic hint only. Verify the sender and domain before giving a verdict.
+
+=== Checker-Commands: python skills/scamwright/scripts/sw.py scan --text "Hey Sam! This is Dana with Civic Voices. Sign the petition today - civicvoices.info/k3Zp Reply STOP to unsubscribe"
 risk: low  score: 1  hard red flag: no
   good signs (scammers copy these too): opt-out
   civicvoices.info/k3Zp  host=civicvoices.info  domain=civicvoices.info  score=1
     [1] .info is a cheap TLD often used in scams (many legit sites use it too)
+Little or nothing matched. That is no sign of safety: check who sent it and what they want.
+
+=== Checker-Commands: echo "Dear customer, your account has been locked. Click here to verify your account." | python skills/scamwright/scripts/sw.py scan
+risk: elevated  score: 5  hard red flag: no
+  [2] account locked, suspended or unusual activity   "account has been locked"
+  [1] asks you to update, confirm or restore something   "verify your account"
+  [1] generic greeting   "Dear customer"
+  [1] asks you to click or tap a link   "Click here"
 Heuristic hint only. Verify the sender and domain before giving a verdict.
-exit: 0
-=== url-paypal: sw.py url https://paypal-secure-login.com/x
+
+=== Checker-Commands: python skills/scamwright/scripts/sw.py url "https://paypal-secure-login.com/x"
 https://paypal-secure-login.com/x  host=paypal-secure-login.com  domain=paypal-secure-login.com  score=3
-  [3] names 'paypal' but the domain is paypal-secure-login.com, not paypal.com
-exit: 0
-=== url-several: sw.py url https://pollsample-research.netlify.app/hd-7/?id=QX7RB2KD http://192.168.4.20:8080/login https://www.usps.com/
+  [3] names 'paypal' but the domain is paypal-secure-login.com, not paypal.com, paypal.me
+
+=== Checker-Commands: python skills/scamwright/scripts/sw.py url "https://pollsample-research.netlify.app/hd-7/?id=QX7RB2KD" "http://203.0.113.20:8080/login" "https://www.usps.com/"
 https://pollsample-research.netlify.app/hd-7/?id=QX7RB2KD  host=pollsample-research.netlify.app  domain=pollsample-research.netlify.app  score=3
-  [2] free hosting (netlify.app): anyone can make this address in minutes
+  [2] free hosting or a free name (netlify.app): anyone can make this address in minutes
   [1] per-person ID in the link: opening it confirms your number or address is live
-http://192.168.4.20:8080/login  host=192.168.4.20  domain=4.20  score=6
+http://203.0.113.20:8080/login  host=203.0.113.20  domain=203.0.113.20  score=5
   [3] link goes to a raw IP address
-  [1] per-person ID in the link: opening it confirms your number or address is live
   [1] plain http link
   [1] unusual port 8080
-https://www.usps.com/  host=www.usps.com  domain=usps.com  score=0
+https://www.usps.com/  host=www.usps.com  domain=usps.com  score=0  known address of usps
   no offline red flags (still check the domain belongs to the sender)
-exit: 0
-=== url-at: sw.py url https://www.chase.com@evil.example/login
-https://www.chase.com@evil.example/login  host=evil.example  domain=evil.example  score=4
+
+=== Checker-Commands: python skills/scamwright/scripts/sw.py url "https://irs.gov-refund.example/form" "https://paypa1.com/login" "https://www.irs.gov/refunds"
+https://irs.gov-refund.example/form  host=irs.gov-refund.example  domain=gov-refund.example  score=3
+  [3] reads like irs.gov but the domain is gov-refund.example
+https://paypa1.com/login  host=paypa1.com  domain=paypa1.com  score=3
+  [3] 'paypa1' is made to be read as 'paypal'
+https://www.irs.gov/refunds  host=www.irs.gov  domain=irs.gov  score=0  known address of irs
+  no offline red flags (still check the domain belongs to the sender)
+
+=== Checker-Commands: python skills/scamwright/scripts/sw.py url "https://nam02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fpaypa1.com%2Flogin&data=05"
+https://nam02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fpaypa1.com%2Flogin&data=05  host=nam02.safelinks.protection.outlook.com  domain=outlook.com  score=3  known address of microsoft
+  [3] 'paypa1' is made to be read as 'paypal'
+  [0] wrapped by a mail filter; the real link is https://paypa1.com/login
+
+=== Checker-Commands: python skills/scamwright/scripts/sw.py url "https://www.chase.com@evil.example/login"
+https://www.chase.com@evil.example/login  host=evil.example  domain=evil.example  score=3
   [3] '@' in the address: the real host is evil.example, not 'www.chase.com'
-  [1] per-person ID in the link: opening it confirms your number or address is live
-exit: 0
-=== url-json: sw.py url --json bit.ly/3xYz
+
+=== Checker-Commands: python skills/scamwright/scripts/sw.py url --json bit.ly/3xYz
 [
   {
     "url": "bit.ly/3xYz",
@@ -63,11 +114,16 @@ exit: 0
     ]
   }
 ]
-exit: 0
-=== stdin: sw.py scan < message
-risk: some  score: 4  hard red flag: no
-  [2] account locked, suspended or unusual activity   "account has been locked"
-  [1] generic greeting   "Dear customer"
-  [1] asks you to click or tap a link   "Click here"
+
+=== Getting-Started: python skills/scamwright/scripts/sw.py scan --text "TxTag: You have an unpaid toll balance. Pay now: https://txtag-pay.top/pay"
+risk: high  score: 11  hard red flag: yes
+  [2] a deadline to act on   "Pay now"
+  [2] small unpaid toll, fee or delivery charge   "unpaid toll balance"
+  [2] a problem or a reward plus a link that is no known official address   "txtag-pay.top"
+  [1] asks you to click or tap a link   "now: https://"
+  https://txtag-pay.top/pay  host=txtag-pay.top  domain=txtag-pay.top  score=4
+    [3] names 'txtag' but the domain is txtag-pay.top, not txtag.org, txdot.gov
+    [1] .top is a cheap TLD often used in scams (many legit sites use it too)
 Heuristic hint only. Verify the sender and domain before giving a verdict.
-exit: 0
+
+16 examples, 0 differ

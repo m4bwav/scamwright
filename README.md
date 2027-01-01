@@ -36,7 +36,7 @@ python skills/scamwright/scripts/sw.py scan --file message.eml
 python skills/scamwright/scripts/sw.py url "https://paypal-secure-login.com/x"
 ```
 
-`scan` looks for payment by gift card, crypto, wire or courier, requests for codes, threats, deadlines, fees, parcels, "new number" family messages, easy jobs and rental scams. In a saved email it also reads the sender, the Reply-To, the authentication results and where the links really go. `url` looks at whose address it is: about 85 brands and agencies used by somebody else (`paypa1.com`, `irs.gov-refund.example`), free hosting, link shorteners, raw IP addresses, `@` tricks, redirects and per-person tracking IDs. It never opens a link.
+`scan` looks for payment by gift card, crypto, wire or courier, requests for codes, threats, deadlines, fees, parcels, "new number" family messages, easy jobs, rental scams, returns quoted by the week and plots of land that are about to be rezoned. In a saved email it also reads the sender, the Reply-To, the authentication results and where the links really go. `url` looks at whose address it is: about 85 brands and agencies used by somebody else (`paypa1.com`, `irs.gov-refund.example`), free hosting, link shorteners, raw IP addresses, `@` tricks, redirects and per-person tracking IDs. It never opens a link.
 
 The scores are hints; the verdict comes from checking the sender. On real messages kept apart from tuning, the checker rated 38% of scam texts and 23% of scam emails "low" (December 2026), so "low" is no sign of safety. Of 19,683 harmless messages, tuning ones included, 16 got a hard red flag. The word flags know English only.
 

@@ -34,4 +34,6 @@ Checks: `wikiwright.py check --version 0.2.1` 0 errors; `outputs` 10 checked, 0 
 
 ## Update procedure
 
+Since 2027-01-01 the verify script reads the examples from the pages: `python ai-docs/notes/2026-12-05-wiki-verify.py <unpacked release> <wiki folder>`. Its saved output is that of 0.4.3, and 0 of 16 examples differ.
+
 Pull the wiki clone, rerun the verify script against the new `sw.py`, diff with the saved output (`wikiwright.py diffout`), fix pages whose output changed, update Red-Flags from the source, Recovery-and-Reporting from `references/recovery.md`, the version in the footer, Home, Checker-Commands ("printed by sw.py X"), How-Verdicts-Are-Reached, Getting-Started (test count) and Development (versions table), then `check`, `outputs`, push and `live`.
