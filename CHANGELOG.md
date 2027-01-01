@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4 (2027-01-01)
+
+- Scam families: blackmail by somebody you met online has a row of its own. The old row called every case a bluff, and there the picture is real.
+
 ## 0.4.3 (2027-01-01)
 
 - Scam families: a row for land banking, small plots of land sold on the promise of a building permission, with what to ask and how long a US contract can be cancelled. `sw.py scan` flags such an offer.

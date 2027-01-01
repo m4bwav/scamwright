@@ -28,7 +28,8 @@ The playbook behind most scams is the same: **create emotion (fear, greed, love,
 | Home repair and storm chasers | Pay up front, never return | Unlicensed, cash only |
 | Veterans' benefits | "Help" filing or boosting VA claims for a fee, pension buyouts | Real VA claim help is free through accredited reps |
 | Elicitation (profile building) | Friendly stranger, survey, quiz or "verify your details" call collecting small facts, no money asked | The facts answer security questions later. Verdict: Unclear, profile building. Ask: do they need this fact for the reason they gave? Pressing after a no is the sign |
-| Sextortion | Claims to have video, demands crypto | Usually bluff with a leaked password; don't pay, report |
+| Sextortion by email | Claims to have video, demands crypto | Usually bluff with a leaked password; don't pay, report |
+| Sextortion by somebody you met online | A chat turns sexual fast, then a real clip or picture of you and a demand | No bluff, but the same answer: do not pay (it brings the next demand), stop answering, keep the messages. Block the picture at stopncii.org; taken under 18: takeitdown.ncmec.org, and nobody copies it. Steps: shieldwright, `sw.py incident private-images` or `private-images-minor` |
 
 Irreversible payment methods are the strongest single tell: gift cards, crypto, wire, Zelle/Venmo/Cash App to strangers, cash couriers, gold bars. By total loss, bank transfers lead, then crypto (FTC 2025 data). Imposters took $3.5 billion in 2025; reports of government imposters rose 40%, partly through fake toll texts (FTC, May 2026). Nearly 30% of people who lost money were first reached on social media (FTC, Apr 2026).
 

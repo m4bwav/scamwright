@@ -50,6 +50,11 @@ Testing (is the checker right):
 
 Newest first.
 
+### R-20270101-2 · 2027-01-01 · Sextortion with a real picture
+- Summary: Violet Blue, *The Smart Girl's Guide to Privacy*, ch. 4 and 8, led to the gap: the one row said "usually bluff". That holds for the mass email with an old password. In the other form the sender has a real clip, taken in a chat.
+- Today's advice: paying rarely stops it; stop answering, keep the messages, report; help is free, firms that sell it are a second trap (FBI field office pages and IC3 PSA 230407). Fingerprint services: StopNCII from 18, NCMEC's Take It Down for pictures taken under 18.
+- Magnitude: minor. Applied: 0.4.4
+
 ### R-20270101-1 · 2027-01-01 · Land banking: a field cut into plots
 - Summary: The FCA describes firms that divide land into small plots and sell them to investors who expect a rise once it can be built on. Contact is mostly unasked (phone, mail, seminar, search ads); success hangs on a planning permission that is often never applied for, the land often lies in a protected area, and a second scam offers to buy the plot back or recover the loss for a fee. Land sales as such are not regulated by the FCA, a pooled scheme is. It says to ask the local council. The US Postal Inspection Service names brochures for remote land that cannot be resold and says to see the land before signing. 15 USC 1703: a contract for a lot that is not exempt can be revoked until midnight of the seventh day after signing, and within two years when the property report was not given before. Small sales are exempt (section 1702), so the page says "if the developer owed you a property report". The seed: Real Estate Concepts: A Handbook, 8.13.
 - Track: subject
