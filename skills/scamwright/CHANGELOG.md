@@ -2,6 +2,11 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with its reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`) and lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`); test runs are in [TESTS.md](TESTS.md) (`T-`). Released versions: `CHANGELOG.md` in the repository root.
 
+### C-20270101-2 · 2027-01-01 · 0.4.4: blackmail with a real picture is not a bluff
+because: R-20270101-2
+files: references/patterns.md
+The row for sextortion is split in two: the mass email, and somebody met online who has a real clip.
+
 ### C-20270101-1 · 2027-01-01 · 0.4.3: plots of land sold on the hope of a building permission
 because: R-20270101-1; the pages knew people who pose as the owner of a vacant lot, not this.
 files: references/patterns.md (Scam families), scripts/sw.py (flag land-plot), tests/test_known_answers.py, evals/evals.json (trigger-land), version fields
